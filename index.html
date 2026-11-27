@@ -1,0 +1,2479 @@
+<!DOCTYPE html>
+<html lang="ta" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MJ WEB SCHOOL — தமிழில் கற்றுக்கொள். உலகத்தரத்தில் உருவாக்கு.</title>
+  <meta name="description" content="MJ WEB SCHOOL — Don't Just Copy Code. Understand It. Build It. Master It. Premium Tamil & English Web Development Academy." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#040711',
+              900: '#080d1e',
+              800: '#0f172a',
+              700: '#1e293b'
+            },
+            electric: {
+              400: '#38bdf8',
+              500: '#3b82f6',
+              600: '#2563eb'
+            },
+            violet: {
+              400: '#a78bfa',
+              500: '#8b5cf6',
+              600: '#7c3aed'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'Fira Code', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Google Fonts: Inter, Noto Sans Tamil, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Tamil:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN (with fallback handling) -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- CodeMirror 5 CDN (for Live Code Playground with textarea fallback) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/theme/dracula.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/xml/xml.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/javascript/javascript.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/css/css.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/htmlmixed/htmlmixed.min.js"></script>
+
+  <style>
+    :root {
+      --base-font-size: 16px;
+    }
+    html {
+      font-size: var(--base-font-size);
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Tamil', system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+    html:not(.dark) .glass-card {
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(59, 130, 246, 0.2);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+    .gradient-border {
+      position: relative;
+      background: linear-gradient(135deg, rgba(59,130,246,0.14), rgba(139,92,246,0.14));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+    }
+    .hero-glow {
+      background: radial-gradient(circle at top right, rgba(59, 130, 246, 0.18), transparent 45%),
+                  radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.18), transparent 45%);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(59, 130, 246, 0.45);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(139, 92, 246, 0.75);
+    }
+    /* CodeMirror Overrides */
+    .CodeMirror {
+      height: 290px !important;
+      font-family: 'JetBrains Mono', monospace !important;
+      font-size: 13px !important;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(56, 189, 248, 0.2);
+    }
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .view-animate {
+      animation: fadeSlideIn 0.28s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-navy-950 text-slate-100 dark:bg-navy-950 dark:text-slate-100 transition-colors duration-200 selection:bg-electric-500 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="sidebar-backdrop" onclick="App.toggleMobileSidebar(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden lg:hidden"></div>
+
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- SIDEBAR NAVIGATION -->
+    <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-navy-900/95 dark:bg-navy-900/95 border-r border-slate-800/80 flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+      <!-- Brand Header -->
+      <div class="p-5 border-b border-slate-800/80 flex items-center justify-between">
+        <div class="flex items-center gap-3 cursor-pointer" onclick="App.navigate('dashboard')">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-electric-500 to-violet-600 flex items-center justify-center shadow-lg shadow-electric-500/25 font-extrabold text-white text-lg">
+            MJ
+          </div>
+          <div>
+            <h1 class="font-extrabold text-base tracking-tight bg-gradient-to-r from-electric-400 to-violet-400 bg-clip-text text-transparent">
+              MJ WEB SCHOOL
+            </h1>
+            <p class="text-[11px] text-slate-400 leading-tight">தமிழில் கற்றுக்கொள் • Master Web</p>
+          </div>
+        </div>
+        <button onclick="App.toggleMobileSidebar(false)" aria-label="Close Menu" class="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800">
+          ✕
+        </button>
+      </div>
+
+      <!-- Mini Progress Bar in Sidebar -->
+      <div class="px-5 py-3 border-b border-slate-800/60 bg-slate-900/40">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="text-slate-400 font-medium" id="sidebar-level-badge">Level 1: Beginner</span>
+          <span class="text-electric-400 font-bold" id="sidebar-progress-text">0%</span>
+        </div>
+        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+          <div id="sidebar-progress-bar" class="h-full bg-gradient-to-r from-electric-500 to-violet-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- 16 Navigation Items -->
+      <nav id="sidebar-nav" aria-label="Main Navigation" class="flex-1 overflow-y-auto px-3 py-3 space-y-1">
+        <!-- Rendered dynamically by JS -->
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="p-3 border-t border-slate-800/80 text-center">
+        <p class="text-[11px] text-slate-500">100% Free • Offline Ready • LocalStorage</p>
+      </div>
+    </aside>
+
+    <!-- MAIN WORKSPACE AREA -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- TOP HEADER BAR -->
+      <header class="sticky top-0 z-20 h-16 bg-navy-950/85 dark:bg-navy-950/85 backdrop-blur-md border-b border-slate-800/80 px-4 lg:px-8 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <button onclick="App.toggleMobileSidebar(true)" aria-label="Open Menu" class="lg:hidden p-2.5 rounded-xl bg-slate-800/80 text-slate-200 hover:bg-slate-700">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="header-section-title" class="font-bold text-sm sm:text-base text-white">Dashboard</span>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-electric-500/15 text-electric-400 border border-electric-500/30">
+                Tamil + English
+              </span>
+            </div>
+            <p class="text-[11px] text-slate-400 hidden md:block">Don't Just Copy Code. Understand It. Build It. Master It.</p>
+          </div>
+        </div>
+
+        <!-- Top Quick Controls -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Streak Pill -->
+          <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-semibold" title="Daily Learning Streak">
+            <span>🔥</span>
+            <span id="header-streak">1 Day</span>
+          </div>
+
+          <!-- Language Mode Toggle -->
+          <button id="lang-toggle-btn" onclick="App.toggleLanguage()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-violet-500/15 hover:bg-violet-500/25 text-violet-300 border border-violet-500/30 transition" title="Switch Teaching Focus">
+            🌐 தமிழ் + EN
+          </button>
+
+          <!-- Quick Playground Button -->
+          <button onclick="App.navigate('playground')" class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-gradient-to-r from-electric-600 to-violet-600 hover:opacity-95 text-white shadow-md shadow-electric-500/20 transition">
+            <span>⚡</span>
+            <span>Code Lab</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- CDN / Fallback Status Banner (shown only if offline or CDN fails) -->
+      <div id="fallback-banner" class="hidden bg-amber-500/15 border-b border-amber-500/30 px-4 py-2 text-xs text-amber-300 text-center">
+        Offline / Lightweight Mode Active: Built-in fallback editor and styles are running smoothly.
+      </div>
+
+      <!-- DYNAMIC VIEW CONTAINER -->
+      <main id="main-content" class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto hero-glow">
+        <!-- Views injected dynamically -->
+      </main>
+    </div>
+  </div>
+
+  <!-- LESSON DETAIL MODAL -->
+  <div id="lesson-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="glass-card w-full max-w-4xl rounded-2xl border border-electric-500/30 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+        <div>
+          <span id="modal-lesson-badge" class="text-xs font-semibold text-electric-400 uppercase tracking-wider">Level 1 • HTML</span>
+          <h3 id="modal-lesson-title" class="text-lg sm:text-xl font-bold text-white mt-0.5">Lesson Title</h3>
+        </div>
+        <button onclick="App.closeLessonModal()" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700">✕</button>
+      </div>
+      <div id="modal-lesson-body" class="p-6 overflow-y-auto space-y-5 text-sm sm:text-base">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex flex-wrap items-center justify-between gap-3">
+        <button id="modal-try-playground-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-electric-400 font-semibold text-xs sm:text-sm transition">
+          ⚡ Try Code in Playground
+        </button>
+        <div class="flex items-center gap-3">
+          <button onclick="App.closeLessonModal()" class="px-4 py-2.5 rounded-xl border border-slate-700 text-slate-300 hover:bg-slate-800 text-xs sm:text-sm">
+            Close
+          </button>
+          <button id="modal-complete-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm shadow-lg shadow-emerald-500/20 transition">
+            ✓ Mark as Completed
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PROJECT DETAIL MODAL -->
+  <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto">
+    <div class="glass-card w-full max-w-4xl rounded-2xl border border-violet-500/30 shadow-2xl overflow-hidden my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-900/80">
+        <div>
+          <span id="modal-project-badge" class="text-xs font-semibold text-violet-400 uppercase tracking-wider">Real-World Project</span>
+          <h3 id="modal-project-title" class="text-lg sm:text-xl font-bold text-white mt-0.5">Project Title</h3>
+        </div>
+        <button onclick="App.closeProjectModal()" class="p-2 rounded-xl bg-slate-800 text-slate-300 hover:text-white hover:bg-slate-700">✕</button>
+      </div>
+      <div id="modal-project-body" class="p-6 overflow-y-auto space-y-5">
+        <!-- Populated dynamically -->
+      </div>
+      <div class="px-6 py-4 border-t border-slate-800 bg-slate-900/80 flex flex-wrap items-center justify-between gap-3">
+        <button id="modal-project-playground-btn" class="px-4 py-2.5 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-semibold text-xs sm:text-sm transition">
+          🚀 Open Starter Code in Playground
+        </button>
+        <button id="modal-project-complete-btn" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-indigo-600 hover:opacity-95 text-white font-bold text-xs sm:text-sm transition">
+          ✓ Mark Project Completed
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION JAVASCRIPT (MODULAR ARCHITECTURE) -->
+  <script>
+    /* ==========================================================================
+       MODULE 1: CURRICULUM & EDUCATIONAL DATA (TAMIL + ENGLISH)
+       ========================================================================== */
+    const DATA = {
+      navItems: [
+        { id: 'dashboard', label: 'Dashboard', ta: 'முகப்பு', icon: '🏠' },
+        { id: 'academy', label: 'Learning Academy', ta: '5-நிலை பாடத்திட்டம்', icon: '🎓' },
+        { id: 'html-course', label: 'HTML Course', ta: 'HTML பாடங்கள்', icon: '📄' },
+        { id: 'css-course', label: 'CSS Course', ta: 'CSS வடிவமைப்பு', icon: '🎨' },
+        { id: 'js-course', label: 'JavaScript Course', ta: 'JS நிரலாக்கம்', icon: '⚡' },
+        { id: 'landing-masterclass', label: 'Landing Page Masterclass', ta: 'லேண்டிங் பேஜ் மாஸ்டர்கிளாஸ்', icon: '🚀' },
+        { id: 'responsive-design', label: 'Responsive Design', ta: 'மொபைல் ரெஸ்பான்சிவ்', icon: '📱' },
+        { id: 'prompt-library', label: 'AI Prompt Library', ta: 'AI பிராம்ட் நூலகம்', icon: '🤖' },
+        { id: 'playground', label: 'Live Code Playground', ta: 'நேரடி கோட் ஆய்வகம்', icon: '💻' },
+        { id: 'projects', label: 'Real-World Projects', ta: 'நடைமுறை ப்ராஜெக்ட்கள்', icon: '🏗️' },
+        { id: 'challenges', label: 'Daily Challenges', ta: 'தினசரி சவால்கள்', icon: '🔥' },
+        { id: 'quizzes', label: 'Quizzes', ta: 'அறிவுத் தேர்வுகள்', icon: '🧠' },
+        { id: 'github-vercel', label: 'GitHub & Vercel', ta: 'வெப்சைட் வெளியீடு', icon: '☁️' },
+        { id: 'freelancing', label: 'Freelancing Academy', ta: 'வருமானம் & கிளையண்ட்ஸ்', icon: '💼' },
+        { id: 'progress', label: 'My Progress', ta: 'எனது முன்னேற்றம்', icon: '📊' },
+        { id: 'settings', label: 'Settings', ta: 'அமைப்புகள்', icon: '⚙️' }
+      ],
+
+      levels: [
+        {
+          id: 1,
+          title: 'LEVEL 1 — WEB DEVELOPMENT BEGINNER',
+          taTitle: 'நிலை 1 — வெப் டெவலப்மென்ட் அடிப்படை (HTML)',
+          desc: 'இணையதளம் எப்படி இயங்குகிறது மற்றும் HTML மூலம் ஒரு வெப்சைட்டின் கட்டமைப்பை (Structure) உருவாக்குவது எப்படி என்று கற்றுக்கொள்ளுங்கள்.',
+          color: 'from-sky-500 to-blue-600'
+        },
+        {
+          id: 2,
+          title: 'LEVEL 2 — PROFESSIONAL WEB DESIGN',
+          taTitle: 'நிலை 2 — நவீன வெப் டிசைன் (CSS & Tailwind)',
+          desc: 'சாதாரண HTML பக்கத்தை வண்ணங்கள், Flexbox, Grid மற்றும் Tailwind CSS கொண்டு அழகான SaaS தரத்திற்கு மாற்றுங்கள்.',
+          color: 'from-indigo-500 to-violet-600'
+        },
+        {
+          id: 3,
+          title: 'LEVEL 3 — JAVASCRIPT & INTERACTIVITY',
+          taTitle: 'நிலை 3 — ஜாவாஸ்கிரிப்ட் & செயல்பாடு (JavaScript)',
+          desc: 'பட்டன் கிளிக், ஃபார்ம் சரிபார்ப்பு, LocalStorage மற்றும் API மூலம் வெப்சைட்டிற்கு உயிர் கொடுங்கள்.',
+          color: 'from-amber-500 to-orange-600'
+        },
+        {
+          id: 4,
+          title: 'LEVEL 4 — LANDING PAGE MASTERCLASS',
+          taTitle: 'நிலை 4 — லேண்டிங் பேஜ் மாஸ்டர்கிளாஸ் (Conversion)',
+          desc: 'வணிகங்களுக்கு வாடிக்கையாளர்களை ஈர்க்கும் 12-பிரிவு High-Converting Landing Pages உருவாக்கும் கலை.',
+          color: 'from-emerald-500 to-teal-600'
+        },
+        {
+          id: 5,
+          title: 'LEVEL 5 — PROFESSIONAL WEB DEVELOPER',
+          taTitle: 'நிலை 5 — தொழில்முறை டெவலப்பர் & Freelancing',
+          desc: 'GitHub, Vercel Deployment, SEO, வேக மேம்பாடு மற்றும் வாடிக்கையாளர்களிடம் ப்ராஜெக்ட் பெற்று சம்பாதிக்கும் வழிமுறைகள்.',
+          color: 'from-fuchsia-500 to-pink-600'
+        }
+      ],
+
+      lessons: [
+        // LEVEL 1: HTML & WEB BASICS
+        {
+          id: 'l1-1',
+          level: 1,
+          category: 'html',
+          title: 'What is a Website & How Websites Work?',
+          taTitle: 'வெப்சைட் என்றால் என்ன? அது எப்படி வேலை செய்கிறது?',
+          tamil: 'வெப்சைட் என்பது இணையத்தில் (Internet) சேமிக்கப்பட்டுள்ள கோப்புகளின் (HTML, CSS, JS) தொகுப்பு. நீங்கள் Browser-ல் ஒரு முகவரியை (URL) தட்டச்சு செய்யும்போது, உங்கள் கணினி (Client) அந்த கோப்புகளை வைத்திருக்கும் கணினியிடம் (Server) கேட்டுப் பெற்று திரையில் காட்டுகிறது.',
+          english: 'A website is a collection of web pages hosted on a web server. When a user enters a URL in a browser (client), an HTTP/HTTPS request is sent to the server, which responds with HTML, CSS, and JavaScript files rendered by the browser.',
+          example: 'நீங்கள் ஒரு உணவகத்திற்குச் சென்று மெனு கார்டைப் பார்த்து ஆர்டர் செய்வது போல: நீங்கள் Client, சமையலறை Server, உணவுதான் Website!',
+          code: `<!-- Browser-க்கு சர்வர் அனுப்பும் அடிப்படை பதில் -->\n<h1>வணக்கம் MJ WEB SCHOOL!</h1>\n<p>இது Server-ல் இருந்து Browser-க்கு வந்த தகவல்.</p>`,
+          expectedOutput: 'பெரிய எழுத்தில் "வணக்கம் MJ WEB SCHOOL!" என்ற தலைப்பும், கீழே ஒரு பத்தியும் திரையில் தோன்றும்.',
+          mistakes: 'வெப்சைட் கோப்புகளை உங்கள் கணினியில் மட்டும் வைத்துக்கொண்டு மற்றவர்களால் பார்க்க முடியவில்லை என்று நினைப்பது. அனைவரும் பார்க்க GitHub Pages அல்லது Vercel-ல் Upload செய்ய வேண்டும்.',
+          task: 'உங்கள் Browser-ல் ஏதேனும் ஒரு வெப்சைட்டில் Right Click செய்து "View Page Source" அழுத்தி அதன் HTML கோடைப் பாருங்கள்.'
+        },
+        {
+          id: 'l1-2',
+          level: 1,
+          category: 'html',
+          title: 'Frontend vs Backend Explained',
+          taTitle: 'Frontend மற்றும் Backend வேறுபாடு',
+          tamil: 'ஒரு வெப்சைட்டில் பயனர்களின் கண்களுக்குத் தெரியும் வடிவமைப்பு, பட்டன்கள், எழுத்துக்கள் அனைத்தும் Frontend (HTML, CSS, JS). திரைக்குப் பின்னால் டேட்டாவை சேமிப்பது, Login சரிபார்ப்பது Backend (Database, Server).',
+          english: 'Frontend (Client-Side) is everything users see and interact with in the browser using HTML, CSS, and JavaScript. Backend (Server-Side) handles business logic, authentication, and database operations.',
+          example: 'ஒரு கடையின் அழகான ஷோரூம் Frontend; பொருட்களை சேமித்து கணக்கு பார்க்கும் குடோன் Backend.',
+          code: `<!-- Frontend: பயனர் பார்க்கும் பட்டன் -->\n<button onclick="alert('Frontend செயல்படுகிறது!')">\n  இப்போதே பதிவு செய்க\n</button>`,
+          expectedOutput: '"இப்போதே பதிவு செய்க" என்ற பட்டன் தோன்றும்; அதை அழுத்தினால் அலர்ட் செய்தி வரும்.',
+          mistakes: 'Static Landing Page உருவாக்கக் கூட பெரிய Backend தேவை என்று நினைப்பது. HTML, CSS, JS மட்டுமே போதும்!',
+          task: 'அன்றாடம் நீங்கள் பயன்படுத்தும் 3 வெப்சைட்களில் எவை Frontend அம்சங்கள் எனப் பட்டியலிடுங்கள்.'
+        },
+        {
+          id: 'l1-3',
+          level: 1,
+          category: 'html',
+          title: 'What is HTML & Document Structure',
+          taTitle: 'HTML என்றால் என்ன & அதன் அடிப்படை அமைப்பு',
+          tamil: 'HTML என்பது ஒரு website-ன் அடிப்படை structure உருவாக்கப் பயன்படும் markup language. மனித உடலுக்கு எலும்புக்கூடு (Skeleton) எப்படி முக்கியமோ, அதேபோல் வெப்சைட்டிற்கு HTML முக்கியம்.',
+          english: 'HTML stands for HyperText Markup Language. It defines the semantic structure of web pages using elements and tags such as <!DOCTYPE html>, <html>, <head>, and <body>.',
+          example: '<head> என்பது வெப்சைட்டின் மூளை (Title, CSS இணைப்புகள்); <body> என்பது கண்களுக்குத் தெரியும் உடல் பகுதி.',
+          code: `<!DOCTYPE html>\n<html lang="ta">\n<head>\n  <meta charset="UTF-8">\n  <title>எனது முதல் வெப்சைட்</title>\n</head>\n<body>\n  <h1>வணக்கம் உலகம்!</h1>\n  <p>நான் HTML கற்றுக்கொள்கிறேன்.</p>\n</body>\n</html>`,
+          expectedOutput: 'Browser Tab-ல் "எனது முதல் வெப்சைட்" என்றும், பக்கத்தில் தலைப்பு மற்றும் பத்தியும் தோன்றும்.',
+          mistakes: '<!DOCTYPE html> அல்லது <meta charset="UTF-8"> போடாமல் விட்டால் தமிழ் எழுத்துக்கள் சிதைந்து தெரிய வாய்ப்புள்ளது.',
+          task: 'Playground-ல் மேலே உள்ள கோடை இயக்கி, <title> மற்றும் <h1> எழுத்துக்களை உங்கள் பெயருக்கு மாற்றுங்கள்.'
+        },
+        {
+          id: 'l1-4',
+          level: 1,
+          category: 'html',
+          title: 'Headings, Paragraphs, Links & Images',
+          taTitle: 'தலைப்புகள் (h1-h6), பத்திகள் (p), இணைப்புகள் (a) & படங்கள் (img)',
+          tamil: 'தலைப்புகளுக்கு <h1> முதல் <h6> வரையும், சாதாரண வரிகளுக்கு <p> டேக்கும், வேறொரு பக்கத்திற்குச் செல்ல <a href="..."> டேக்கும், படங்களைக் காட்ட <img src="..."> டேக்கும் பயன்படுகிறது.',
+          english: 'HTML provides six heading levels (<h1>–<h6>), paragraph tags (<p>), anchor tags (<a>) with href attributes for hyperlinks, and self-closing <img> tags with src and alt attributes.',
+          example: 'ஒரு செய்தித்தாளில் பெரிய தலைப்பு <h1>, துணைத் தலைப்பு <h2>, செய்தி <p>, புகைப்படம் <img>.',
+          code: `<h1>MJ Web Agency</h1>\n<h2>உங்கள் தொழிலுக்கான நவீன வெப்சைட்</h2>\n<p>நாங்கள் 3 நாட்களில் தரமான வெப்சைட் உருவாக்கித் தருவோம்.</p>\n<a href="https://github.com" target="_blank">எங்கள் GitHub பார்க்க</a>\n<br><br>\n<img src="https://placehold.co/400x160/1e293b/38bdf8?text=MJ+WEB+SCHOOL" alt="MJ Web School Banner" />`,
+          expectedOutput: 'இரண்டு அளவுகளில் தலைப்புகள், ஒரு பத்தி, கிளிக் செய்யக்கூடிய இணைப்பு மற்றும் ஒரு பேனர் படம் தோன்றும்.',
+          mistakes: '<img> டேக்கில் alt attribute கொடுக்காமல் விடுவது (SEO மற்றும் Accessibility-க்கு alt மிக அவசியம்) மற்றும் ஒரு பக்கத்தில் பல <h1> டேக்குகளைப் பயன்படுத்துவது.',
+          task: 'உங்கள் சொந்த சுயவிவரத்திற்கு ஒரு <h1>, ஒரு <p> மற்றும் WhatsApp இணைப்பு கொண்ட <a> டேக் எழுதுங்கள்.'
+        },
+        {
+          id: 'l1-5',
+          level: 1,
+          category: 'html',
+          title: 'Lists, Tables, Forms & Semantic HTML',
+          taTitle: 'பட்டியல்கள், அட்டவணைகள், படிவங்கள் & Semantic HTML',
+          tamil: 'பொருட்களை வரிசைப்படுத்த <ul> / <ol>, விலைப்பட்டியல் போட <table>, வாடிக்கையாளர் விவரம் பெற <form> பயன்படுகிறது. <div>-க்கு பதிலாக <header>, <nav>, <main>, <section>, <footer> போன்ற அர்த்தமுள்ள (Semantic) டேக்குகளைப் பயன்படுத்துவது தொழில்முறை வழக்கம்.',
+          english: 'Lists (<ul>, <ol>), tables (<table>), and interactive forms (<form>, <input>, <button>) organize data and collect user input. Semantic HTML tags (<header>, <section>, <article>, <footer>) improve SEO and screen-reader accessibility.',
+          example: 'எல்லா பொருட்களையும் ஒரே பெட்டியில் போடுவதற்கு பதிலாக "சமையலறை", "படிப்பறை" என லேபிள் ஒட்டி வைப்பதே Semantic HTML.',
+          code: `<section>\n  <h2>எங்கள் சேவைகள்</h2>\n  <ul>\n    <li>Landing Page Design</li>\n    <li>WhatsApp Store Setup</li>\n  </ul>\n  <form>\n    <label>உங்கள் பெயர்:</label>\n    <input type="text" placeholder="எ.கா: அருண்" required />\n    <button type="submit">அனுப்பு</button>\n  </form>\n</section>`,
+          expectedOutput: 'புல்லட் பட்டியலுடன் கூடிய சேவைகள் மற்றும் பெயர் உள்ளீட்டுப் பெட்டியுடன் கூடிய படிவம் தோன்றும்.',
+          mistakes: 'எல்லா இடத்திலும் <div> மட்டுமே பயன்படுத்துவது மற்றும் <input> டேக்கிற்கு label அல்லது placeholder கொடுக்காமல் விடுவது.',
+          task: 'பெயர், தொலைபேசி எண் மற்றும் சேவை தேர்வு கொண்ட ஒரு Contact Form உருவாக்குங்கள்.'
+        },
+
+        // LEVEL 2: CSS & TAILWIND
+        {
+          id: 'l2-1',
+          level: 2,
+          category: 'css',
+          title: 'CSS Fundamentals, Selectors & Box Model',
+          taTitle: 'CSS அடிப்படை & Box Model (Margin, Border, Padding)',
+          tamil: 'HTML எலும்புக்கூடு என்றால், CSS அதற்கு அழகான உடை மற்றும் வண்ணம் கொடுக்கும் கலைஞர். இணையத்தில் உள்ள ஒவ்வொரு HTML உறுப்புமே ஒரு பெட்டி (Box) போன்றது. உள்ளே இருக்கும் இடைவெளி Padding, கோடு Border, வெளியே இருக்கும் இடைவெளி Margin.',
+          english: 'CSS (Cascading Style Sheets) controls visual presentation. Every HTML element follows the CSS Box Model consisting of Content, Padding (inner spacing), Border, and Margin (outer spacing).',
+          example: 'ஒரு புகைப்பட பிரேமில்: புகைப்படம் Content, உள்ளே உள்ள வெள்ளை அட்டை Padding, மரச்சட்டம் Border, அடுத்த பிரேமிற்கும் இதற்கும் உள்ள இடைவெளி Margin.',
+          code: `<style>\n  .card {\n    background: #1e293b;\n    color: #f8fafc;\n    padding: 24px;\n    margin: 16px;\n    border: 2px solid #38bdf8;\n    border-radius: 14px;\n  }\n</style>\n<div class="card">\n  <h3>CSS Box Model Card</h3>\n  <p>Padding உள்ளே இடைவெளி தருகிறது; Margin வெளியே இடைவெளி தருகிறது.</p>\n</div>`,
+          expectedOutput: 'நீல நிற பார்டர் மற்றும் வட்டமான மூலைகளுடன் கூடிய அழகான டார்க் கார்டு தோன்றும்.',
+          mistakes: 'box-sizing: border-box; கொடுக்காமல் Padding சேர்க்கும்போது பெட்டியின் அகலம் பெரிதாகி Layout உடைவது.',
+          task: 'Playground-ல் padding-ஐ 40px ஆகவும் border-radius-ஐ 24px ஆகவும் மாற்றி வித்தியாசத்தைப் பாருங்கள்.'
+        },
+        {
+          id: 'l2-2',
+          level: 2,
+          category: 'css',
+          title: 'Flexbox & CSS Grid Layouts',
+          taTitle: 'Flexbox & CSS Grid — நவீன கட்டமைப்பு முறைகள்',
+          tamil: 'உறுப்புகளை ஒரே வரிசையில் (Row) அல்லது நெடுவரிசையில் (Column) நேர்த்தியாக அடுக்க Flexbox உதவுகிறது. 2D கட்டங்களாக (Rows & Columns ஒரே நேரத்தில்) Card-களை அடுக்க CSS Grid மிகச்சிறந்தது.',
+          english: 'Flexbox is a one-dimensional layout system for aligning items along a row or column. CSS Grid is a two-dimensional layout system designed for complex multi-column and multi-row layouts.',
+          example: 'Navbar-ல் லோகோவை இடதுபுறமும் மெனுக்களை வலதுபுறமும் வைக்க Flexbox; 3 Pricing Card-களை பக்கத்தில் வைக்க CSS Grid.',
+          code: `<style>\n  .grid-box {\n    display: grid;\n    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));\n    gap: 14px;\n  }\n  .item {\n    background: linear-gradient(135deg, #2563eb, #7c3aed);\n    padding: 20px;\n    border-radius: 12px;\n    color: white;\n    text-align: center;\n    font-weight: bold;\n  }\n</style>\n<div class="grid-box">\n  <div class="item">Starter ₹4,999</div>\n  <div class="item">Business ₹9,999</div>\n  <div class="item">Pro SaaS ₹19,999</div>\n</div>`,
+          expectedOutput: 'மூன்று வண்ணமயமான Pricing கார்டுகள் திரை அளவிற்கு ஏற்ப தானாக வரிசையாக அமையும்.',
+          mistakes: 'பழைய float அல்லது table முறைகளைப் பயன்படுத்தி Layout உருவாக்க முயற்சிப்பது.',
+          task: 'display: flex; justify-content: space-between; பயன்படுத்தி ஒரு Header Navigation Bar உருவாக்குங்கள்.'
+        },
+        {
+          id: 'l2-3',
+          level: 2,
+          category: 'css',
+          title: 'Gradients, Shadows, Transitions & Tailwind CSS',
+          taTitle: 'Gradients, Shadows, Animations & Tailwind CSS அடிப்படை',
+          tamil: 'நவீன SaaS வெப்சைட்களுக்கு வண்ணக் கலவை (Gradient), மென்மையான நிழல் (Box-Shadow) மற்றும் பட்டன் மீது மவுஸ் வைக்கும்போது நடக்கும் அசைவு (Hover Transition) ஆகியவை பிரீமியம் தோற்றத்தைத் தருகின்றன. Tailwind CSS மூலம் தனி CSS கோப்பு இல்லாமலேயே class பெயர்கள் வழியாக வேகமாக வடிவமைக்கலாம்.',
+          english: 'Modern UI relies on linear-gradients, layered box-shadows, and smooth CSS transitions. Tailwind CSS is a utility-first CSS framework that applies styles directly via composable classes.',
+          example: 'சாதாரண பட்டனில் background: blue கொடுப்பதை விட Gradient + Shadow + Hover Scale கொடுத்தால் கிளிக் செய்யும் ஆர்வம் அதிகரிக்கும்.',
+          code: `<style>\n  .pro-btn {\n    background: linear-gradient(90deg, #3b82f6, #8b5cf6);\n    color: white;\n    padding: 14px 28px;\n    border: none;\n    border-radius: 12px;\n    font-weight: 700;\n    cursor: pointer;\n    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);\n    transition: transform 0.2s ease, box-shadow 0.2s ease;\n  }\n  .pro-btn:hover {\n    transform: translateY(-3px);\n    box-shadow: 0 14px 30px rgba(139, 92, 246, 0.6);\n  }\n</style>\n<button class="pro-btn">இலவச ஆலோசனை பெறுங்கள் →</button>`,
+          expectedOutput: 'மவுஸை பட்டன் மீது கொண்டு செல்லும்போது பட்டன் மென்மையாக மேலே எழும்பி ஒளிரும்.',
+          mistakes: 'அதிகப்படியான Flashy அனிமேஷன்களைப் பயன்படுத்தி பயனரின் கவனத்தைச் சிதறடிப்பது.',
+          task: 'ஒரு கார்டிற்கு hover செய்யும்போது border நிறம் மாறும் Transition எழுதுங்கள்.'
+        },
+        {
+          id: 'l2-4',
+          level: 2,
+          category: 'responsive',
+          title: 'Responsive Design & Mobile-First Media Queries',
+          taTitle: 'மொபைல் ரெஸ்பான்சிவ் வடிவமைப்பு (Mobile-First)',
+          tamil: 'இன்று 80% பயனர்கள் மொபைல் போனில்தான் வெப்சைட் பார்க்கிறார்கள். முதலில் சிறிய மொபைல் திரைக்கு ஏற்றவாறு வடிவமைத்து, பிறகு @media (min-width: 768px) மூலம் டேப்லெட் மற்றும் கணினித் திரைக்கு விரிவுபடுத்துவதே Mobile-First Responsive Design.',
+          english: 'Responsive Web Design ensures layouts adapt fluidly across mobile, tablet, and desktop viewports using relative units (%, rem, vw), fluid grids, and CSS Media Queries.',
+          example: 'மொபைலில் 1 நெடுவரிசையாகவும் (1 Column), லேப்டாப்பில் 3 நெடுவரிசைகளாகவும் (3 Columns) மாறும் அமைப்பு.',
+          code: `<style>\n  .box { background: #0f172a; color: #38bdf8; padding: 20px; border-radius: 12px; text-align: center; }\n  @media (min-width: 600px) {\n    .box { background: #312e81; color: #ffffff; font-size: 20px; }\n  }\n</style>\n<div class="box">திரை அளவை மாற்றிப் பாருங்கள் (Mobile vs Desktop)!</div>`,
+          expectedOutput: 'சிறிய திரையில் நீல எழுத்துக்களும், 600px-க்கு மேல் பெரிய வெள்ளை எழுத்துக்களும் தோன்றும்.',
+          mistakes: 'width: 1200px என நிலையான (Fixed) அகலம் கொடுப்பதால் மொபைலில் பக்கவாட்டு ஸ்க்ரோல் (Horizontal Scroll) வருவது.',
+          task: 'Playground-ல் Mobile / Desktop preview பட்டனை அழுத்தி உங்கள் கோடைச் சோதித்துப் பாருங்கள்.'
+        },
+
+        // LEVEL 3: JAVASCRIPT
+        {
+          id: 'l3-1',
+          level: 3,
+          category: 'js',
+          title: 'JavaScript Variables, Data Types & Functions',
+          taTitle: 'JavaScript மாறிகள் (let, const), தரவு வகைகள் & Functions',
+          tamil: 'தகவல்களைச் சேமிக்க const (மாறாதது) மற்றும் let (மாறக்கூடியது) பயன்படுகிறது. ஒரு குறிப்பிட்ட வேலையை மீண்டும் மீண்டும் செய்ய Function பயன்படுகிறது.',
+          english: 'JavaScript uses const and let for block-scoped variable declarations, supports primitive types (String, Number, Boolean) and objects/arrays, and encapsulates reusable logic inside functions.',
+          example: 'const என்பது சீல் வைக்கப்பட்ட பெட்டி (மதிப்பை மாற்ற முடியாது); let என்பது திறந்த பெட்டி (மதிப்பை மாற்றலாம்).',
+          code: `<p id="demo"></p>\n<script>\n  const academy = "MJ WEB SCHOOL";\n  let price = 4999;\n  function calculateDiscount(amount, off) {\n    return amount - off;\n  }\n  document.getElementById("demo").innerText =\n    academy + " சலுகை விலை: ₹" + calculateDiscount(price, 1000);\n<\/script>`,
+          expectedOutput: '"MJ WEB SCHOOL சலுகை விலை: ₹3999" என்ற வாசகம் திரையில் தோன்றும்.',
+          mistakes: 'பழைய var பயன்படுத்துவது மற்றும் const மதிப்பை மாற்ற முயற்சித்து TypeError பெறுவது.',
+          task: 'இரண்டு எண்களைப் பெருக்கி விடை தரும் multiply(a, b) என்ற Function எழுதுங்கள்.'
+        },
+        {
+          id: 'l3-2',
+          level: 3,
+          category: 'js',
+          title: 'Arrays, Objects, Conditions & Loops',
+          taTitle: 'Arrays, Objects, நிபந்தனைகள் (if/else) & Loops',
+          tamil: 'பல பொருட்களை வரிசையாக வைக்க Array [...] பயன்படுகிறது. ஒரு பொருளின் முழு விவரத்தை (பெயர், விலை, தரம்) சேமிக்க Object {...} பயன்படுகிறது. அந்த பட்டியலைத் திரையில் காட்ட Loop (map / forEach) உதவுகிறது.',
+          english: 'Arrays store ordered collections, while Objects store key-value pairs. Conditional statements (if/else) control branching logic, and loops (forEach, map) iterate over collections.',
+          example: 'ஒரு கடையில் உள்ள அனைத்து பொருட்களின் பட்டியல் Array; ஒவ்வொரு பொருளின் பெயர் & விலை Object.',
+          code: `<ul id="course-list"></ul>\n<script>\n  const courses = [\n    { name: "HTML Mastery", free: true },\n    { name: "Landing Page Pro", free: false }\n  ];\n  const ul = document.getElementById("course-list");\n  courses.forEach(c => {\n    const badge = c.free ? "இலவசம்" : "Pro";\n    ul.innerHTML += "<li>" + c.name + " - " + badge + "</li>";\n  });\n<\/script>`,
+          expectedOutput: 'HTML Mastery - இலவசம் மற்றும் Landing Page Pro - Pro என பட்டியல் தோன்றும்.',
+          mistakes: 'Array index 0-லிருந்து தொடங்கும் என்பதை மறந்து 1-லிருந்து எண்ணுவது.',
+          task: '3 நண்பர்களின் பெயர்களை ஒரு Array-ல் சேமித்து Loop மூலம் திரையில் காட்டுங்கள்.'
+        },
+        {
+          id: 'l3-3',
+          level: 3,
+          category: 'js',
+          title: 'DOM Manipulation & Event Listeners',
+          taTitle: 'DOM கையாளுதல் & பட்டன் நிகழ்வுகள் (Event Listeners)',
+          tamil: 'JavaScript மூலம் HTML எழுத்துக்கள், நிறங்கள் மற்றும் வகுப்புகளை (Classes) நேரடியாக மாற்றுவதே DOM Manipulation. பயனர் கிளிக் செய்யும்போது அல்லது டைப் செய்யும்போது நடக்கும் செயல்களை addEventListener மூலம் கையாளலாம்.',
+          english: 'The Document Object Model (DOM) represents HTML as a tree of nodes. JavaScript selects elements via querySelector and responds to user interactions using addEventListener.',
+          example: 'சுவிட்ச் போட்டால் விளக்கு எரிவது போல: Click என்பது Event, விளக்கு எரிவது DOM மாற்றம்.',
+          code: `<button id="themeBtn">நிறம் மாற்று</button>\n<p id="status">தற்போதைய நிலை: சாதாரண மோட்</p>\n<script>\n  const btn = document.getElementById("themeBtn");\n  const status = document.getElementById("status");\n  btn.addEventListener("click", () => {\n    status.innerText = "வெற்றி! பட்டன் கிளிக் செய்யப்பட்டது 🎉";\n    status.style.color = "#38bdf8";\n  });\n<\/script>`,
+          expectedOutput: 'பட்டனை அழுத்தியவுடன் கீழே உள்ள வாசகம் நீல நிறத்தில் வெற்றிச் செய்தியாக மாறும்.',
+          mistakes: 'HTML உறுப்பு உருவாகும் முன்பே Script இயங்கி null error வருவது.',
+          task: 'ஒரு எண்ணிக்கை (Counter) பட்டன் உருவாக்குங்கள் — அழுத்தும் ஒவ்வொரு முறையும் எண் 1 கூட வேண்டும்.'
+        },
+        {
+          id: 'l3-4',
+          level: 3,
+          category: 'js',
+          title: 'LocalStorage, JSON & Fetch API Fundamentals',
+          taTitle: 'LocalStorage, JSON & API அடிப்படைகள்',
+          tamil: 'பக்கத்தை Refresh செய்தாலும் டேட்டா அழியாமல் Browser-ல் சேமிக்க localStorage பயன்படுகிறது. இணையத்தில் இருந்து நேரடி தகவல்களை (வானிலை, விலைப்பட்டியல்) பெற fetch() API மற்றும் JSON வடிவம் பயன்படுகிறது.',
+          english: 'localStorage persists key-value string data in the browser across reloads using JSON.stringify and JSON.parse. The Fetch API retrieves asynchronous JSON data from external REST endpoints.',
+          example: 'ஒரு நோட்புக்கில் எழுதி வைப்பது LocalStorage; போன் செய்து தகவலைக் கேட்டுப் பெறுவது Fetch API.',
+          code: `<input id="nameInput" placeholder="உங்கள் பெயர்" />\n<button onclick="saveName()">சேமி</button>\n<p id="savedMsg"></p>\n<script>\n  function saveName() {\n    const val = document.getElementById("nameInput").value;\n    localStorage.setItem("mj_demo_user", val);\n    showName();\n  }\n  function showName() {\n    const saved = localStorage.getItem("mj_demo_user");\n    if(saved) document.getElementById("savedMsg").innerText = "சேமிக்கப்பட்ட பெயர்: " + saved;\n  }\n  showName();\n<\/script>`,
+          expectedOutput: 'பெயரை டைப் செய்து சேமித்தால், பக்கத்தை மீண்டும் இயக்கினாலும் பெயர் நினைவில் இருக்கும்.',
+          mistakes: 'Object அல்லது Array-ஐ JSON.stringify() செய்யாமல் நேரடியாக localStorage-ல் சேமிக்க முயல்வது.',
+          task: 'உங்கள் பிடித்த நிறத்தை localStorage-ல் சேமித்து காட்டும் சிறிய கோட் எழுதுங்கள்.'
+        },
+
+        // LEVEL 4: LANDING PAGE MASTERCLASS
+        {
+          id: 'l4-1',
+          level: 4,
+          category: 'landing',
+          title: 'Anatomy of a High-Converting Landing Page (12 Sections)',
+          taTitle: 'விற்பனையை அதிகரிக்கும் 12-பிரிவு Landing Page அமைப்பு',
+          tamil: 'ஒரு சாதாரண வெப்சைட்டிற்கும் Landing Page-க்கும் பெரிய வித்தியாசம் உள்ளது. Landing Page-ன் ஒரே நோக்கம்: பார்வையாளரை வாடிக்கையாளராக மாற்றுவது (Conversion). அதற்கு 12 முக்கிய பிரிவுகள் சரியான வரிசையில் இருக்க வேண்டும்.',
+          english: 'A high-converting landing page guides visitors through a structured narrative: Navbar, Hero (Headline + Subheadline + Primary CTA), Benefits, Features, Product Showcase, Testimonials, Pricing, FAQ, Contact, and Footer.',
+          example: '1. Navbar → 2. Hero & CTA → 3. Benefits → 4. Features → 5. Showcase → 6. Testimonials → 7. Pricing → 8. FAQ → 9. Contact → 10. Footer.',
+          code: `<header style="padding:40px 20px;text-align:center;background:#0f172a;color:white;border-radius:16px;">\n  <span style="background:#1e3a8a;color:#93c5fd;padding:6px 14px;border-radius:99px;font-size:12px;">★ 500+ வணிகங்கள் நம்பும் தரம்</span>\n  <h1 style="font-size:28px;margin:16px 0;">உங்கள் தொழிலை 3 நாட்களில் ஆன்லைனில் கொண்டு செல்லுங்கள்</h1>\n  <p style="color:#94a3b8;max-width:520px;margin:0 auto 24px;">வேகமான, மொபைல் நட்பு மற்றும் WhatsApp ஆர்டர் வசதி கொண்ட பிரீமியம் வெப்சைட்கள்.</p>\n  <a href="#pricing" style="background:#3b82f6;color:white;padding:14px 28px;border-radius:10px;text-decoration:none;font-weight:bold;">இப்போதே தொடங்குங்கள் →</a>\n</header>`,
+          expectedOutput: 'நம்பிக்கை பேட்ஜ், வலுவான தலைப்பு, துணைத் தலைப்பு மற்றும் தெளிவான CTA பட்டன் கொண்ட Hero Section தோன்றும்.',
+          mistakes: 'Hero Section-ல் பயனர் என்ன செய்ய வேண்டும் என்ற தெளிவான CTA பட்டன் இல்லாமல் குழப்புவது.',
+          task: 'ஒரு பேக்கரி அல்லது ஜிம் (Gym) நிறுவனத்திற்கு ஏற்ற Hero Headline மற்றும் CTA எழுதுங்கள்.'
+        },
+        {
+          id: 'l4-2',
+          level: 4,
+          category: 'landing',
+          title: 'Conversion Psychology, Typography & Visual Hierarchy',
+          taTitle: 'வண்ண உளவியல், எழுத்துரு & Visual Hierarchy ரகசியங்கள்',
+          tamil: 'பார்வையாளரின் கண்கள் முதலில் எதைப் பார்க்க வேண்டும் என்பதைத் தீர்மானிப்பதே Visual Hierarchy. தலைப்பு பெரிதாகவும் தெளிவாகவும், CTA பட்டன் தனித்துவமான நிறத்திலும் இருக்க வேண்டும். நீலம் நம்பிக்கையையும், பச்சை வளர்ச்சி/WhatsApp செயலையும், ஆரஞ்சு அவசரத்தையும் குறிக்கும்.',
+          english: 'Visual hierarchy uses size, contrast, whitespace, and color psychology to guide user attention toward the primary Call-To-Action (CTA), maximizing conversion rates and reducing cognitive load.',
+          example: 'ஒரு பக்கத்தில் 5 வெவ்வேறு நிறங்களில் பட்டன்கள் இருந்தால் எதையும் கிளிக் செய்ய மாட்டார்கள்; ஒரே ஒரு பிரதான CTA நிறம் மட்டுமே இருக்க வேண்டும்.',
+          code: `<div style="display:flex;gap:16px;flex-wrap:wrap;justify-content:center;padding:20px;">\n  <div style="background:#064e3b;border:1px solid #10b981;padding:20px;border-radius:12px;color:white;max-width:260px;">\n    <h3 style="margin:0 0 8px;">WhatsApp நேரடி ஆர்டர்</h3>\n    <p style="font-size:14px;color:#a7f3d0;">வாடிக்கையாளர்கள் ஒரே கிளிக்கில் உங்களுக்கு ஆர்டர் அனுப்பலாம்.</p>\n  </div>\n</div>`,
+          expectedOutput: 'பச்சை நிற நம்பிக்கை உணர்வைத் தரும் நன்மைகள் (Benefits) கார்டு தோன்றும்.',
+          mistakes: 'பின்னணி நிறத்திற்கும் எழுத்து நிறத்திற்கும் போதுமான Contrast இல்லாமல் படிப்பதற்கு சிரமமாக வைப்பது.',
+          task: 'உங்கள் Landing Page-க்கு Primary Color, Accent Color மற்றும் Background Color ஆகிய மூன்றைத் தேர்ந்தெடுங்கள்.'
+        },
+
+        // LEVEL 5: DEPLOYMENT & PRO DEV
+        {
+          id: 'l5-1',
+          level: 5,
+          category: 'deploy',
+          title: 'GitHub & Vercel Deployment Step-by-Step',
+          taTitle: 'GitHub & Vercel மூலம் வெப்சைட்டை உலகிற்கு வெளியிடுதல்',
+          tamil: 'நீங்கள் உருவாக்கிய index.html கோப்பை GitHub Repository-ல் பதிவேற்றி, GitHub Pages அல்லது Vercel உடன் இணைத்தால் சில நொடிகளில் இலவச SSL (https://) பாதுகாப்புடன் கூடிய நேரடி வெப்சைட் லிங்க் கிடைக்கும்.',
+          english: 'Hosting static sites on GitHub Pages or Vercel provides global CDN distribution, automatic HTTPS certificates, version control via Git commits, and custom domain support at zero cost.',
+          example: 'GitHub என்பது உங்கள் கோப்புகளைப் பாதுகாக்கும் கிடங்கு; Vercel என்பது அதை உலகம் முழுவதும் மின்னல் வேகத்தில் விநியோகிக்கும் நெட்வொர்க்.',
+          code: `<!-- Deployment சரிபார்ப்பு பட்டியல் (Checklist) -->\n<!-- 1. பிரதான கோப்பு பெயர் index.html என இருக்க வேண்டும் -->\n<!-- 2. அனைத்து படங்கள் & லிங்குகள் சரியாக வேலை செய்கிறதா என பார்க்கவும் -->\n<!-- 3. <title> மற்றும் <meta name="description"> சேர்க்கவும் -->\n<h1>🚀 Ready for GitHub Pages & Vercel!</h1>`,
+          expectedOutput: 'வெப்சைட் வெளியீட்டிற்குத் தயாராக உள்ள சரிபார்ப்பு நிலை.',
+          mistakes: 'பிரதான கோப்பிற்கு home.html எனப் பெயரிடுவதால் GitHub Pages-ல் 404 பிழை வருவது (எப்போதும் index.html எனப் பெயரிடவும்).',
+          task: 'இந்த MJ WEB SCHOOL index.html கோப்பை உங்கள் GitHub கணக்கில் பதிவேற்றி Vercel-ல் Deploy செய்து பாருங்கள்.'
+        },
+        {
+          id: 'l5-2',
+          level: 5,
+          category: 'deploy',
+          title: 'SEO, Performance & Image Optimization',
+          taTitle: 'SEO, வெப்சைட் வேகம் & படங்களை மேம்படுத்துதல்',
+          tamil: 'Google தேடலில் உங்கள் வெப்சைட் முதலில் வர Meta Title, Meta Description, சரியான H1 தலைப்புகள் மற்றும் படங்களுக்கு Alt text அவசியம். படங்களை WebP வடிவத்தில் சிறிய அளவில் (150KB-க்குள்) வைத்தால் வெப்சைட் 1 நொடியில் திறக்கும்.',
+          english: 'Search Engine Optimization (SEO) and Core Web Vitals require semantic headings, descriptive meta tags, compressed WebP images with alt attributes, and minimal render-blocking scripts.',
+          example: '5MB அளவுள்ள புகைப்படத்தை அப்படியே போட்டால் மொபைல் டேட்டாவில் பக்கம் மெதுவாகத் திறக்கும்; 100KB-ஆக குறைத்தால் மின்னல் வேகத்தில் திறக்கும்.',
+          code: `<head>\n  <title>சென்னை சிறந்த பேக்கரி | Fresh Cakes Chennai</title>\n  <meta name="description" content="சென்னையில் வீட்டில் தயாரித்த பிரெஷ் கேக்குகள். WhatsApp மூலம் ஆர்டர் செய்யுங்கள்." />\n</head>`,
+          expectedOutput: 'Google தேடல் முடிவுகளில் தெளிவான தலைப்பு மற்றும் விளக்கம் தோன்றும்.',
+          mistakes: 'பெரிய அளவிலான PNG படங்களை சுருக்காமல் நேரடியாக வெப்சைட்டில் பயன்படுத்துவது.',
+          task: 'ஒரு உள்ளூர் கடைக்கான SEO Title (60 எழுத்துக்களுக்குள்) மற்றும் Description (155 எழுத்துக்களுக்குள்) எழுதுங்கள்.'
+        }
+      ],
+
+      prompts: [
+        { id: 'p1', category: 'Landing page generation', difficulty: 'Beginner', title: 'High-Converting Local Business Landing Page', desc: 'உள்ளூர் வணிகங்களுக்கு வாடிக்கையாளர்களை ஈர்க்கும் முழுமையான Landing Page உருவாக்க.', prompt: 'Act as a senior UI/UX designer and frontend developer. Create a single-file responsive HTML5 landing page using Tailwind CSS for a [BUSINESS TYPE, e.g., Dental Clinic / Interior Designer] in [CITY]. Include a sticky glassmorphism navbar, high-converting hero section with clear headline, benefits grid, 3-tier pricing table, customer testimonials, FAQ accordion, and a direct WhatsApp inquiry button. Use a clean modern color palette and mobile-first spacing.' },
+        { id: 'p2', category: 'WhatsApp integration', difficulty: 'Beginner', title: 'Direct WhatsApp Product Ordering System', desc: 'பயனர்கள் பொருட்களைத் தேர்ந்தெடுத்து நேரடியாக WhatsApp-ல் ஆர்டர் அனுப்பும் கோட்.', prompt: 'Create a responsive product catalog and WhatsApp ordering system in a single HTML file with Tailwind CSS and Vanilla JavaScript. Allow users to select quantities of products, automatically calculate the total price in INR (₹), enter their name and delivery address, and click "Order on WhatsApp" to open https://wa.me/91XXXXXXXXXX with a neatly formatted pre-filled order summary.' },
+        { id: 'p3', category: 'Premium website design', difficulty: 'Intermediate', title: 'Futuristic Dark SaaS Landing Page', desc: 'பிரீமியம் டார்க் தீம் மற்றும் Glassmorphism கொண்ட SaaS வெப்சைட் வடிவமைப்பு.', prompt: 'Build a premium dark-mode SaaS landing page in HTML5, CSS3, and Tailwind CSS. Use a deep navy (#050816) background, electric blue and violet gradients, glassmorphism feature cards, interactive monthly/yearly pricing toggle in JavaScript, trust badges, and smooth hover transitions. Ensure zero horizontal scroll on mobile devices.' },
+        { id: 'p4', category: 'HTML coding', difficulty: 'Beginner', title: 'Semantic HTML5 Document Skeleton', desc: 'SEO மற்றும் Accessibility தரத்துடன் கூடிய சுத்தமான HTML5 கட்டமைப்பு.', prompt: 'Write a clean, semantic HTML5 boilerplate structure for a modern service website. Include proper meta viewport, SEO meta description, Open Graph tags, semantic <header>, <nav>, <main>, <section>, <article>, and <footer> elements with accessible ARIA labels and comments explaining each section.' },
+        { id: 'p5', category: 'CSS styling', difficulty: 'Intermediate', title: 'Modern Glassmorphism Card & Button Kit', desc: 'நவீன கார்டுகள் மற்றும் அனிமேஷன் பட்டன்களுக்கான CSS ஸ்டைல்கள்.', prompt: 'Write clean CSS3 classes for a modern UI component kit including: 1) A frosted glassmorphism card with subtle gradient border, 2) A primary gradient CTA button with smooth elevation hover effect, and 3) A responsive 3-column CSS Grid layout using auto-fit and minmax().' },
+        { id: 'p6', category: 'JavaScript functionality', difficulty: 'Intermediate', title: 'Interactive Instant Price Estimator', desc: 'வாடிக்கையாளர்கள் தங்கள் தேவைகளைத் தேர்ந்தெடுத்து உடனடியாக கட்டணத்தை அறியும் கால்குலேட்டர்.', prompt: 'Create an interactive website cost calculator using HTML, Tailwind CSS, and Vanilla JavaScript. Let clients toggle checkboxes for features (e.g., Landing Page ₹5000, WhatsApp Integration ₹1500, SEO Setup ₹2000, Custom Domain ₹1000) and dynamically update the total estimate and delivery timeline in real time.' },
+        { id: 'p7', category: 'Mobile responsiveness', difficulty: 'Beginner', title: 'Mobile-First Responsive Hamburger Navbar', desc: 'மொபைல் மற்றும் டெஸ்க்டாப் இரண்டிற்கும் கச்சிதமாகப் பொருந்தும் Navigation Bar.', prompt: 'Build a responsive navigation bar using HTML5, Tailwind CSS, and Vanilla JavaScript. On desktop, display logo on the left, links in the center, and a CTA button on the right. On mobile screens below 768px, collapse links into a smooth slide-down menu triggered by an accessible hamburger toggle button.' },
+        { id: 'p8', category: 'Debugging', difficulty: 'Beginner', title: 'Fix Horizontal Overflow & Broken CSS Layout', desc: 'மொபைலில் வெப்சைட் பக்கவாட்டில் நகரும் பிழையைச் சரிசெய்ய.', prompt: 'Analyze my HTML and CSS code below and identify why horizontal scrolling occurs on mobile screens (375px width) and why elements are misaligned. Provide the corrected, clean responsive code and explain the root cause in simple terms: [PASTE YOUR CODE HERE]' },
+        { id: 'p9', category: 'UI/UX improvement', difficulty: 'Intermediate', title: 'Upgrade Basic HTML to Premium Agency Design', desc: 'சாதாரண HTML பக்கத்தை பிரீமியம் ஏஜென்சி தரத்திற்கு உயர்த்த.', prompt: 'Take this basic unstyled HTML section and redesign it using Tailwind CSS so it looks like a $2,000 agency website. Improve typography hierarchy, add generous whitespace, subtle gradients, badges, and clear visual contrast while keeping all original text intact: [PASTE HTML]' },
+        { id: 'p10', category: 'E-commerce development', difficulty: 'Intermediate', title: 'Digital eBook / Course Sales Page', desc: 'டிஜிட்டல் புத்தகம் அல்லது கோர்ஸ் விற்பனைக்கான High-Converting பக்கம்.', prompt: 'Create a high-converting digital product sales landing page for an eBook titled "[BOOK TITLE]". Include a 3D-style book mockup card, "What You Will Learn" chapter breakdown, author credibility section, bonus items, money-back guarantee badge, and a sticky bottom mobile buy bar.' },
+        { id: 'p11', category: 'Google Sheets integration', difficulty: 'Advanced', title: 'Fetch Live Prices from Public Google Sheet CSV', desc: 'Google Sheets-ல் விலையை மாற்றினால் வெப்சைட்டிலும் தானாக மாறும் அமைப்பு.', prompt: 'Write clean Vanilla JavaScript using the Fetch API to load product names, descriptions, and prices from a published Google Sheets CSV URL, parse the CSV rows safely without external libraries, and render them into responsive HTML product cards with a loading spinner and error fallback.' },
+        { id: 'p12', category: 'Website SEO', difficulty: 'Beginner', title: 'Complete On-Page SEO & Local Schema Generator', desc: 'Google தேடலில் முதலிடம் பிடிக்க SEO Meta Tags மற்றும் Schema கோட்.', prompt: 'Generate complete on-page SEO meta tags (Title under 60 chars, Meta Description under 155 chars, Open Graph tags) and JSON-LD LocalBusiness schema markup for a [BUSINESS TYPE] located in [CITY, TAMIL NADU].' },
+        { id: 'p13', category: 'GitHub deployment', difficulty: 'Beginner', title: 'GitHub Pages Deployment & Troubleshooting Guide', desc: 'GitHub Pages-ல் வெப்சைட் வெளியிடுவதற்கான படிப்படியான வழிகாட்டி.', prompt: 'Provide a clear step-by-step checklist to deploy a static website (index.html, style.css, script.js) to GitHub Pages. Include how to fix common issues like relative image paths breaking or 404 errors.' },
+        { id: 'p14', category: 'Vercel deployment', difficulty: 'Beginner', title: 'Vercel Production Deployment & Custom Domain', desc: 'Vercel-ல் வெப்சைட் இணைத்து Custom Domain சேர்க்கும் வழிமுறை.', prompt: 'Explain step-by-step how to connect a GitHub repository to Vercel, configure automatic deployments on every commit, and connect a custom .com or .in domain with DNS records.' },
+        { id: 'p15', category: 'Website redesign', difficulty: 'Intermediate', title: 'Modernize Outdated Business Website', desc: 'பழைய வெப்சைட்டை நவீன 2026 வடிவமைப்பிற்கு மாற்றுவதற்கான பிராம்ட்.', prompt: 'Redesign this outdated business website section into a modern, trustworthy 2026 web layout. Focus on fast loading speed, clear mobile readability, strong call-to-action buttons, and social proof counters.' },
+        { id: 'p16', category: 'Landing page generation', difficulty: 'Beginner', title: 'Restaurant & Cloud Kitchen Website', desc: 'உணவகத்திற்கான மெனு கார்டு மற்றும் டேபிள் புக்கிங் வெப்சைட்.', prompt: 'Build a mouth-watering responsive restaurant landing page with a category-filtered food menu (Starters, Main Course, Beverages), chef specials highlight, opening hours, Google Maps location embed placeholder, and WhatsApp table reservation button.' },
+        { id: 'p17', category: 'Landing page generation', difficulty: 'Intermediate', title: 'Real Estate Property Showcase Landing Page', desc: 'வீடு மற்றும் மனை விற்பனைக்கான பிரீமியம் லேண்டிங் பேஜ்.', prompt: 'Create a luxury real estate landing page for a residential apartment/villa project. Include hero video/banner placeholder, key amenities grid, floor plan tabs (2BHK, 3BHK), EMI calculator widget, and site-visit booking form.' },
+        { id: 'p18', category: 'Landing page generation', difficulty: 'Beginner', title: 'Personal Freelancer Portfolio Website', desc: 'வெப் டெவலப்பர் அல்லது டிசைனருக்கான போர்ட்ஃபோலியோ வெப்சைட்.', prompt: 'Create a sleek personal portfolio website for a Web Developer. Include an intro hero with availability badge, tech stack pills (HTML, CSS, JS, Tailwind, GitHub, Vercel), 4 featured project case study cards with live demo links, and a hire-me contact form.' },
+        { id: 'p19', category: 'JavaScript functionality', difficulty: 'Beginner', title: 'Interactive FAQ Accordion with Smooth Toggle', desc: 'கிளிக் செய்தால் விரியும் கேள்வி-பதில் (FAQ) பகுதி.', prompt: 'Write clean HTML, Tailwind CSS, and Vanilla JavaScript for an accessible FAQ accordion where clicking a question smoothly expands its answer and rotates a plus/chevron icon, closing previously opened items.' },
+        { id: 'p20', category: 'JavaScript functionality', difficulty: 'Intermediate', title: 'Client-Side Form Validation with Tamil/English Errors', desc: 'பயனர் தவறான தகவல்களை உள்ளிடும்போது உடனடியாக எச்சரிக்கும் Form Validation.', prompt: 'Create a contact form with Vanilla JavaScript validation that checks for non-empty name, valid 10-digit Indian mobile number, and valid email format, displaying clear inline error messages before allowing submission.' },
+        { id: 'p21', category: 'CSS styling', difficulty: 'Beginner', title: 'Responsive Testimonial Marquee / Grid', desc: 'வாடிக்கையாளர் பாராட்டுரைகளை (Reviews) அழகாகக் காட்டும் பிரிவு.', prompt: 'Design a 3-card customer testimonial section with 5-star ratings, client avatar initials, business role, and verified badge using Tailwind CSS.' },
+        { id: 'p22', category: 'UI/UX improvement', difficulty: 'Beginner', title: 'High-Converting Pricing Table with Popular Badge', desc: '3 திட்டங்களை ஒப்பிட்டுக் காட்டும் Pricing Section.', prompt: 'Create a 3-column pricing comparison table (Basic, Pro, Enterprise) where the middle "Pro" plan is highlighted with a gradient border, "Most Popular" badge, checkmark feature list, and strong CTA button.' },
+        { id: 'p23', category: 'E-commerce development', difficulty: 'Intermediate', title: 'Paint & Hardware Store Product Catalogue', desc: 'பெயிண்ட் மற்றும் கட்டுமானப் பொருட்களுக்கான கேட்டலாக் வெப்சைட்.', prompt: 'Build a responsive product catalogue page for a Paint & Coatings company. Include color swatch previews, finish type filter (Interior, Exterior, Waterproofing), coverage area specs, and direct dealer inquiry CTA.' },
+        { id: 'p24', category: 'WhatsApp integration', difficulty: 'Beginner', title: 'Floating WhatsApp Chat Widget with Greeting Popup', desc: 'திரையின் வலது கீழ் மூலையில் தோன்றும் மிதக்கும் WhatsApp பட்டன்.', prompt: 'Create a lightweight floating WhatsApp button in the bottom-right corner using pure HTML, CSS, and JS. Include a small dismissible greeting tooltip ("வணக்கம்! உதவி தேவையா?") that links directly to WhatsApp.' },
+        { id: 'p25', category: 'Debugging', difficulty: 'Intermediate', title: 'JavaScript Console Error & Event Fixer', desc: 'JavaScript கோடில் உள்ள பிழைகளைக் கண்டறிந்து சரிசெய்ய.', prompt: 'Debug the following JavaScript code. Explain why the event listener or DOM update is failing, fix any scope or null-reference bugs, and return clean commented code: [PASTE JS CODE]' },
+        { id: 'p26', category: 'Website SEO', difficulty: 'Intermediate', title: 'Core Web Vitals & Page Speed Optimization', desc: 'வெப்சைட் வேகத்தை 95+ மதிப்பெண்ணிற்கு உயர்த்தும் வழிமுறைகள்.', prompt: 'Review this single-file HTML page and suggest optimizations to achieve a 95+ Google Lighthouse Performance score, including lazy-loading images, font-display swap, and minimizing DOM depth: [PASTE HTML]' },
+        { id: 'p27', category: 'Premium website design', difficulty: 'Intermediate', title: 'Hero Section Copywriting + Layout Generator', desc: 'வாடிக்கையாளர்களை ஈர்க்கும் தலைப்பு மற்றும் Hero வடிவமைப்பு.', prompt: 'Write 3 high-converting Hero Section headline + subheadline + CTA variations for [NICHE/BUSINESS] targeting customers in Tamil Nadu, along with clean Tailwind CSS HTML markup for the best option.' },
+        { id: 'p28', category: 'HTML coding', difficulty: 'Beginner', title: 'Accessible Footer with Quick Links & Social Icons', desc: 'முழுமையான தகவல்கள் கொண்ட தொழில்முறை Footer பகுதி.', prompt: 'Create a clean 4-column responsive website footer in HTML5 and Tailwind CSS containing brand summary, quick navigation links, services list, contact phone/email, and copyright notice.' },
+        { id: 'p29', category: 'Mobile responsiveness', difficulty: 'Intermediate', title: 'Responsive Comparison Table for Mobile Screens', desc: 'மொபைல் திரையில் உடையாமல் தெரியும் ஒப்பீட்டு அட்டவணை.', prompt: 'Build a responsive feature comparison table that stays readable on 360px mobile screens without breaking layout, using horizontal overflow-x wrapper and sticky first column.' },
+        { id: 'p30', category: 'Website redesign', difficulty: 'Beginner', title: 'AI Website Audit & Conversion Checklist', desc: 'உங்கள் வெப்சைட்டை வெளியிடும் முன் சரிபார்க்கும் AI தணிக்கை பிராம்ட்.', prompt: 'Audit this landing page HTML code from a conversion rate optimization (CRO) perspective. List the top 5 improvements for clarity, trust, mobile usability, and CTA placement: [PASTE CODE]' }
+      ],
+
+      playgroundTemplates: {
+        basic: {
+          name: 'Basic HTML Page',
+          taDesc: 'எளிமையான HTML, CSS மற்றும் JavaScript இணைந்த அடிப்படை பக்கம். புதியவர்கள் பரிசோதித்துப் பார்க்க சிறந்தது.',
+          html: `<div class="box">\n  <span class="badge">MJ WEB SCHOOL</span>\n  <h1>வணக்கம்! நேரடி கோட் ஆய்வகம்</h1>\n  <p>இடதுபுறம் உள்ள கோடை மாற்றி உடனடியாக இங்கே விளைவைப் பாருங்கள்.</p>\n  <button id="greetBtn">கிளிக் செய்க ✨</button>\n  <p id="msg"></p>\n</div>`,
+          css: `body {\n  font-family: system-ui, sans-serif;\n  background: #080d1e;\n  color: #f8fafc;\n  display: flex;\n  justify-content: center;\n  align-items: center;\n  min-height: 90vh;\n  margin: 0;\n}\n.box {\n  background: #0f172a;\n  border: 1px solid #38bdf8;\n  padding: 32px;\n  border-radius: 18px;\n  text-align: center;\n  max-width: 420px;\n}\n.badge {\n  background: rgba(56,189,248,0.15);\n  color: #38bdf8;\n  padding: 4px 12px;\n  border-radius: 99px;\n  font-size: 12px;\n  font-weight: bold;\n}\nbutton {\n  background: linear-gradient(90deg, #3b82f6, #8b5cf6);\n  color: white;\n  border: none;\n  padding: 12px 24px;\n  border-radius: 10px;\n  font-weight: bold;\n  cursor: pointer;\n  margin-top: 10px;\n}`,
+          js: `document.getElementById('greetBtn').addEventListener('click', () => {\n  document.getElementById('msg').innerText = 'சூப்பர்! உங்கள் JavaScript கச்சிதமாக இயங்குகிறது 🚀';\n});`
+        },
+        portfolio: {
+          name: 'Personal Portfolio',
+          taDesc: 'ஒரு வெப் டெவலப்பர் தன்னை அறிமுகப்படுத்திக் கொள்ளும் நவீன போர்ட்ஃபோலியோ வடிவமைப்பு.',
+          html: `<div class="hero">\n  <div class="avatar">MJ</div>\n  <h1>மகேஷ் ஜெயக்குமார்</h1>\n  <p class="role">Frontend & Landing Page Developer</p>\n  <p class="bio">வணிகங்களுக்கு வேகமான, வாடிக்கையாளர்களை ஈர்க்கும் நவீன வெப்சைட்களை உருவாக்கித் தருகிறேன்.</p>\n  <div class="skills">\n    <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>Tailwind</span>\n  </div>\n  <button onclick="hireAlert()">Hire Me for Your Project</button>\n</div>`,
+          css: `body { background:#050816; color:#fff; font-family:system-ui,sans-serif; padding:24px; }\n.hero { max-width:480px; margin:20px auto; background:#0f172a; padding:32px; border-radius:20px; border:1px solid #334155; text-align:center; }\n.avatar { width:64px; height:64px; margin:0 auto 14px; border-radius:16px; background:linear-gradient(135deg,#3b82f6,#8b5cf6); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:22px; }\n.role { color:#38bdf8; font-weight:600; margin-top:-8px; }\n.bio { color:#94a3b8; font-size:14px; line-height:1.6; }\n.skills { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:18px 0; }\n.skills span { background:#1e293b; padding:5px 12px; border-radius:8px; font-size:12px; color:#cbd5e1; }\nbutton { background:#3b82f6; color:white; border:none; padding:12px 24px; border-radius:10px; font-weight:bold; cursor:pointer; }`,
+          js: `function hireAlert() {\n  alert('நன்றி! உங்கள் ப்ராஜெக்ட் விவரங்களை அனுப்புங்கள்.');\n}`
+        },
+        landing: {
+          name: 'Business Landing Page',
+          taDesc: 'சிறு மற்றும் நடுத்தர வணிகங்களுக்கான Hero Section மற்றும் CTA பட்டன் கொண்ட Landing Page.',
+          html: `<nav class="nav">\n  <strong>STAR DIGITAL</strong>\n  <a href="#cta" class="nav-btn">தொடர்புக்கு</a>\n</nav>\n<section class="hero">\n  <h1>உங்கள் வணிகத்திற்கு பிரீமியம் வெப்சைட்</h1>\n  <p>3 நாட்களில் மொபைல் ரெஸ்பான்சிவ் மற்றும் WhatsApp ஆர்டர் வசதியுடன் உருவாக்கித் தருகிறோம்.</p>\n  <button id="cta" onclick="bookNow()">இலவச ஆலோசனை பெறுங்கள் →</button>\n</section>`,
+          css: `body { margin:0; font-family:system-ui,sans-serif; background:#090d16; color:white; }\n.nav { display:flex; justify-content:space-between; align-items:center; padding:16px 24px; border-bottom:1px solid #1e293b; }\n.nav-btn { background:#1e293b; color:#38bdf8; padding:8px 14px; border-radius:8px; text-decoration:none; font-size:13px; }\n.hero { text-align:center; padding:60px 20px; max-width:600px; margin:auto; }\n.hero h1 { font-size:30px; line-height:1.25; }\n.hero p { color:#94a3b8; margin:16px 0 28px; }\nbutton { background:linear-gradient(90deg,#2563eb,#7c3aed); color:white; border:none; padding:14px 28px; border-radius:12px; font-size:15px; font-weight:bold; cursor:pointer; }`,
+          js: `function bookNow() {\n  alert('உங்கள் இலவச ஆலோசனை கோரிக்கை பதிவு செய்யப்பட்டது!');\n}`
+        },
+        product: {
+          name: 'Product Showcase',
+          taDesc: 'ஒரு பொருளின் விலை, தள்ளுபடி மற்றும் WhatsApp ஆர்டர் பட்டனைக் காட்டும் Product Card.',
+          html: `<div class="product-card">\n  <div class="tag">25% OFF</div>\n  <h2>Royal Silk Interior Paint (10L)</h2>\n  <p>கழுவக்கூடிய, நீண்ட காலம் உழைக்கும் பிரீமியம் சுவர் பெயிண்ட்.</p>\n  <div class="price">₹3,499 <span class="old">₹4,600</span></div>\n  <button onclick="orderWhatsApp()">💬 WhatsApp-ல் ஆர்டர் செய்</button>\n</div>`,
+          css: `body { background:#080d1e; color:white; font-family:system-ui,sans-serif; padding:24px; }\n.product-card { max-width:340px; margin:20px auto; background:#0f172a; border:1px solid #1e293b; border-radius:16px; padding:24px; }\n.tag { display:inline-block; background:#10b981; color:#022c22; font-weight:800; font-size:11px; padding:4px 10px; border-radius:6px; }\n.price { font-size:26px; font-weight:800; color:#38bdf8; margin:16px 0; }\n.old { font-size:15px; color:#64748b; text-decoration:line-through; }\nbutton { width:100%; background:#16a34a; color:white; border:none; padding:12px; border-radius:10px; font-weight:bold; cursor:pointer; }`,
+          js: `function orderWhatsApp() {\n  alert('WhatsApp ஆர்டர் செய்தி தயாராக உள்ளது: Royal Silk Paint - ₹3,499');\n}`
+        },
+        navbar: {
+          name: 'Responsive Navigation',
+          taDesc: 'மொபைல் மற்றும் டெஸ்க்டாப்பில் இயங்கும் மெனு பார் (Responsive Navbar).',
+          html: `<header class="navbar">\n  <div class="brand">MJ STUDIO</div>\n  <button class="menu-btn" onclick="toggleMenu()">☰ Menu</button>\n  <nav id="links" class="links">\n    <a href="#">முகப்பு</a>\n    <a href="#">சேவைகள்</a>\n    <a href="#">விலைப்பட்டியல்</a>\n    <a href="#">தொடர்புக்கு</a>\n  </nav>\n</header>`,
+          css: `body { margin:0; font-family:system-ui,sans-serif; background:#0b1120; color:white; }\n.navbar { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; padding:16px 20px; background:#0f172a; border-bottom:1px solid #1e293b; }\n.brand { font-weight:800; color:#38bdf8; }\n.links { display:flex; gap:16px; }\n.links a { color:#cbd5e1; text-decoration:none; font-size:14px; }\n.menu-btn { display:none; background:#1e293b; color:white; border:none; padding:6px 12px; border-radius:6px; }\n@media(max-width:520px){\n  .menu-btn { display:block; }\n  .links { display:none; width:100%; flex-direction:column; padding-top:12px; }\n  .links.open { display:flex; }\n}`,
+          js: `function toggleMenu() {\n  document.getElementById('links').classList.toggle('open');\n}`
+        },
+        contact: {
+          name: 'Contact Form',
+          taDesc: 'வாடிக்கையாளர் தகவல்களைச் சரிபார்த்து அனுப்பும் Contact Form.',
+          html: `<form class="form-box" onsubmit="submitForm(event)">\n  <h3>எங்களைத் தொடர்பு கொள்ள</h3>\n  <input id="cname" type="text" placeholder="உங்கள் பெயர்" required />\n  <input id="cphone" type="tel" placeholder="மொபைல் எண் (10 இலக்கம்)" required />\n  <textarea id="cmsg" rows="3" placeholder="உங்கள் தேவை என்ன?"></textarea>\n  <button type="submit">செய்தி அனுப்பு</button>\n  <p id="formOut"></p>\n</form>`,
+          css: `body { background:#080d1e; color:white; font-family:system-ui,sans-serif; padding:20px; }\n.form-box { max-width:380px; margin:auto; background:#0f172a; padding:24px; border-radius:16px; border:1px solid #1e293b; display:flex; flex-direction:column; gap:12px; }\ninput, textarea { background:#1e293b; border:1px solid #334155; color:white; padding:10px 12px; border-radius:8px; font-family:inherit; }\nbutton { background:#3b82f6; color:white; border:none; padding:12px; border-radius:8px; font-weight:bold; cursor:pointer; }`,
+          js: `function submitForm(e) {\n  e.preventDefault();\n  const name = document.getElementById('cname').value;\n  document.getElementById('formOut').innerText = 'நன்றி ' + name + '! நாங்கள் விரைவில் அழைப்போம்.';\n}`
+        }
+      },
+
+      projects: [
+        {
+          id: 'proj-1',
+          title: 'Personal Portfolio Website',
+          taTitle: 'தனிநபர் போர்ட்ஃபோலியோ வெப்சைட்',
+          difficulty: 'Beginner',
+          skills: ['HTML5', 'CSS Flexbox', 'Responsive Design'],
+          objective: 'உங்கள் திறமைகள், ப்ராஜெக்ட்கள் மற்றும் தொடர்பு விவரங்களை வாடிக்கையாளர்களுக்குத் தொழில்முறையில் காட்டும் போர்ட்ஃபோலியோ உருவாக்குதல்.',
+          designRef: 'Dark Navy background (#080d1e), Hero intro with avatar, 3 Project cards, Contact CTA.',
+          steps: [
+            'Header மற்றும் உங்கள் பெயர் + பணிப் பொறுப்பு கொண்ட Hero Section உருவாக்கவும்.',
+            'நீங்கள் கற்ற HTML, CSS, JS திறன்களை Badge-களாக அடுக்கவும்.',
+            'உங்கள் 3 சிறந்த ப்ராஜெக்ட்களை Grid முறையில் காட்டவும்.',
+            'WhatsApp மற்றும் Email தொடர்பு பொத்தான்களைச் சேர்க்கவும்.'
+          ],
+          checklist: ['Hero section with clear headline', 'Skills list added', 'At least 2 project cards', 'Mobile responsive check passed'],
+          starterTemplate: 'portfolio'
+        },
+        {
+          id: 'proj-2',
+          title: 'Restaurant Landing Page',
+          taTitle: 'உணவக லேண்டிங் பேஜ் (Restaurant Website)',
+          difficulty: 'Beginner',
+          skills: ['HTML5', 'CSS Grid', 'WhatsApp Link'],
+          objective: 'ஒரு உணவகத்தின் சிறப்பு உணவுகள், மெனு விலைப்பட்டியல் மற்றும் டேபிள் முன்பதிவு வசதி கொண்ட வெப்சைட் உருவாக்குதல்.',
+          designRef: 'Warm dark theme with gold/amber accents, Food Menu grid, Direct WhatsApp order CTA.',
+          steps: [
+            'உணவகத்தின் பெயர் மற்றும் "இப்போதே ஆர்டர் செய்" Hero பேனர் அமைக்கவும்.',
+            'பிரியாணி, தோசை, பானங்கள் என உணவு மெனு கார்டுகளை விலைகளுடன் உருவாக்கவும்.',
+            'வாடிக்கையாளர் மதிப்புரைகள் (5-Star Reviews) சேர்க்கவும்.',
+            'கடையின் முகவரி மற்றும் திறந்திருக்கும் நேரத்தை Footer-ல் இணைக்கவும்.'
+          ],
+          checklist: ['Restaurant hero banner', 'Menu items with INR prices', 'WhatsApp ordering button', 'Location & timing details'],
+          starterTemplate: 'landing'
+        },
+        {
+          id: 'proj-3',
+          title: 'Paint Company Website',
+          taTitle: 'பெயிண்ட் நிறுவன வெப்சைட் (Color Catalogue)',
+          difficulty: 'Intermediate',
+          skills: ['HTML5', 'CSS Grid', 'JS Color Filter'],
+          objective: 'வீடு மற்றும் வணிக கட்டிடங்களுக்கான பெயிண்ட் வகைகள், வண்ணத் தேர்வுகள் (Color Swatches) மற்றும் சதுர அடி கணக்கீடு கொண்ட தளம்.',
+          designRef: 'Clean corporate layout with interactive color palette swatches and dealer inquiry form.',
+          steps: [
+            'Interior, Exterior மற்றும் Waterproofing பிரிவுகளை உருவாக்கவும்.',
+            'வாடிக்கையாளர்கள் வண்ணங்களைத் தொட்டுப் பார்க்க Color Swatch கார்டுகள் அமைக்கவும்.',
+            'சதுர அடிக்கு எத்தனை லிட்டர் பெயிண்ட் தேவை எனக் காட்டும் சிறிய JS கால்குலேட்டர் சேர்க்கவும்.'
+          ],
+          checklist: ['Product categories section', 'Interactive color swatches', 'Coverage estimator', 'Dealer contact form'],
+          starterTemplate: 'product'
+        },
+        {
+          id: 'proj-4',
+          title: 'Product Catalogue with Search',
+          taTitle: 'தேடல் வசதி கொண்ட Product Catalogue',
+          difficulty: 'Intermediate',
+          skills: ['JavaScript Arrays', 'DOM Filter', 'CSS Grid'],
+          objective: 'பயனர்கள் பொருளின் பெயரைத் தட்டச்சு செய்து உடனடியாகத் தேடிப் பார்க்கும் (Live Search) தயாரிப்பு பட்டியல்.',
+          designRef: 'Top search input bar + responsive 3-column product cards with price tags.',
+          steps: [
+            'பொருட்களின் பட்டியலை JavaScript Array-ஆக உருவாக்கவும்.',
+            'Input box-ல் keyup நிகழ்வைப் பயன்படுத்தி பொருட்களை வடிகட்டவும் (Filter).',
+            'ஒவ்வொரு பொருளுக்கும் WhatsApp விசாரணை பட்டன் இணைக்கவும்.'
+          ],
+          checklist: ['Live search bar working', 'Responsive product grid', 'Clear pricing display', 'Zero console errors'],
+          starterTemplate: 'product'
+        },
+        {
+          id: 'proj-5',
+          title: 'WhatsApp Ordering System',
+          taTitle: 'நேரடி WhatsApp ஆர்டர் சிஸ்டம்',
+          difficulty: 'Intermediate',
+          skills: ['JavaScript DOM', 'encodeURIComponent', 'Forms'],
+          objective: 'பொருட்களைத் தேர்ந்தெடுத்து மொத்த தொகையைக் கணக்கிட்டு, வாடிக்கையாளர் முகவரியுடன் WhatsApp-க்கு நேரடி செய்தி அனுப்பும் அமைப்பு.',
+          designRef: 'Cart summary panel + Customer details form + Green WhatsApp Checkout button.',
+          steps: [
+            'பொருட்களின் எண்ணிக்கையை (+ / -) கூட்டி குறைக்கும் பட்டன்கள் அமைக்கவும்.',
+            'மொத்த தொகையை (Total ₹) தானாகக் கணக்கிடவும்.',
+            'https://wa.me/ இணைப்பில் ஆர்டர் விவரங்களை encodeURIComponent மூலம் இணைக்கவும்.'
+          ],
+          checklist: ['Quantity increment/decrement', 'Auto total calculation', 'Customer address inputs', 'Formatted WhatsApp URL'],
+          starterTemplate: 'product'
+        },
+        {
+          id: 'proj-6',
+          title: 'Digital eBook Sales Page',
+          taTitle: 'டிஜிட்டல் eBook விற்பனை பக்கம்',
+          difficulty: 'Beginner',
+          skills: ['Landing Page Copy', 'CSS Gradients', 'FAQ Toggle'],
+          objective: 'ஒரு மின்புத்தகம் (eBook) அல்லது ஆன்லைன் பயிற்சியை விற்பனை செய்வதற்கான உயர் மாற்றம் (High Conversion) கொண்ட பக்கம்.',
+          designRef: 'Book cover showcase, Chapter highlights, Bonus stack, FAQ accordion, Buy Now CTA.',
+          steps: [
+            'புத்தகத்தின் முக்கிய பலனைக் கூறும் வலுவான தலைப்பை அமைக்கவும்.',
+            'புத்தகத்தில் உள்ள 5 முக்கிய அத்தியாயங்களைப் பட்டியலிடவும்.',
+            'வாசகர்களின் கருத்துக்கள் மற்றும் FAQ பிரிவைச் சேர்க்கவும்.'
+          ],
+          checklist: ['Compelling headline & cover', 'Chapter breakdown list', 'Pricing & guarantee badge', 'Mobile responsive CTA'],
+          starterTemplate: 'landing'
+        },
+        {
+          id: 'proj-7',
+          title: 'Real Estate Landing Page',
+          taTitle: 'ரியல் எஸ்டேட் & வீட்டுமனை லேண்டிங் பேஜ்',
+          difficulty: 'Intermediate',
+          skills: ['HTML5', 'CSS Grid', 'Lead Form'],
+          objective: 'அடுக்குமாடி குடியிருப்பு அல்லது வீட்டுமனை திட்டத்திற்கான வசதிகள் (Amenities), இருப்பிட சிறப்புகள் மற்றும் தளப் பார்வை (Site Visit) முன்பதிவு பக்கம்.',
+          designRef: 'Luxury dark & gold theme, Amenities icons grid, Site visit lead capture form.',
+          steps: [
+            'திட்டத்தின் பெயர், இருப்பிடம் மற்றும் ஆரம்ப விலையை Hero பகுதியில் காட்டவும்.',
+            '24x7 பாதுகாப்பு, பூங்கா, பார்க்கிங் போன்ற வசதிகளை Grid-ல் அமைக்கவும்.',
+            'இலவச Site Visit முன்பதிவு படிவத்தை இணைக்கவும்.'
+          ],
+          checklist: ['Project highlights hero', 'Amenities grid', 'Location advantages', 'Site visit booking form'],
+          starterTemplate: 'landing'
+        },
+        {
+          id: 'proj-8',
+          title: 'Responsive Business Website',
+          taTitle: 'முழுமையான வணிக வெப்சைட் (Multi-Section)',
+          difficulty: 'Beginner',
+          skills: ['Semantic HTML', 'Mobile Navbar', 'CSS Flexbox'],
+          objective: 'ஒரு ஆலோசனை நிறுவனம் அல்லது ஏஜென்சிக்கான முழுமையான 6-பிரிவு ரெஸ்பான்சிவ் வெப்சைட்.',
+          designRef: 'Sticky responsive navbar, Hero, About Us, Services, Team/Stats, Contact Footer.',
+          steps: [
+            'மொபைலில் திறந்து மூடும் Hamburger Navigation உருவாக்கவும்.',
+            'நிறுவனத்தின் அனுபவம் மற்றும் புள்ளிவிவரங்களை (100+ Clients) காட்டவும்.',
+            'அனைத்து திரை அளவுகளிலும் சோதனை செய்யவும்.'
+          ],
+          checklist: ['Working mobile menu', 'Services & stats section', 'Contact details & form', 'Clean footer'],
+          starterTemplate: 'navbar'
+        },
+        {
+          id: 'proj-9',
+          title: 'Interactive Pricing Calculator',
+          taTitle: 'நேரடி கட்டணக் கணக்கீட்டு கருவி (Pricing Calculator)',
+          difficulty: 'Advanced',
+          skills: ['JavaScript Events', 'State Logic', 'UI Feedback'],
+          objective: 'வாடிக்கையாளர்கள் தங்களுக்குத் தேவையான வெப்சைட் அம்சங்களைத் தேர்ந்தெடுத்து உடனடியாக மதிப்பீட்டு விலையை அறியும் கருவி.',
+          designRef: 'Interactive toggle cards on left + Live receipt summary card on right.',
+          steps: [
+            'ஒவ்வொரு சேவைக்கும் (Pages, SEO, WhatsApp, Domain) விலை மதிப்பை நிர்ணயிக்கவும்.',
+            'Checkbox மாற்றப்படும்போது மொத்த தொகையை உடனடியாகப் புதுப்பிக்கவும்.',
+            'கணக்கிட்ட மதிப்பீட்டை WhatsApp-ல் பகிரும் வசதி சேர்க்கவும்.'
+          ],
+          checklist: ['Dynamic checkbox calculation', 'Instant price update', 'Delivery days estimate', 'Quote summary output'],
+          starterTemplate: 'basic'
+        },
+        {
+          id: 'proj-10',
+          title: 'Premium SaaS Landing Page',
+          taTitle: 'பிரீமியம் SaaS மென்பொருள் லேண்டிங் பேஜ்',
+          difficulty: 'Advanced',
+          skills: ['Tailwind CSS', 'Glassmorphism', 'JS Pricing Toggle'],
+          objective: 'ஒரு நவீன சாஃப்ட்வேர் தயாரிப்பிற்கான Dashboard முன்னோட்டம், Monthly/Yearly விலை மாற்றம் மற்றும் இலவச சோதனை பதிவு கொண்ட தளம்.',
+          designRef: 'Futuristic dark theme, Electric blue/violet glow, Interactive billing toggle, FAQ.',
+          steps: [
+            'Hero பகுதியில் தயாரிப்பு விளக்கம் மற்றும் Dashboard UI மாதிரி அமைக்கவும்.',
+            'மாதாந்திர / வருடாந்திர (20% தள்ளுபடி) விலை மாற்றும் Switch உருவாக்கவும்.',
+            'வாடிக்கையாளர் கேள்விகளுக்கு FAQ பகுதியை இணைக்கவும்.'
+          ],
+          checklist: ['SaaS hero + visual preview', 'Monthly/Yearly price switch', 'Feature comparison grid', 'Polished responsive layout'],
+          starterTemplate: 'landing'
+        }
+      ],
+
+      challenges: [
+        {
+          day: 1,
+          title: 'Day 1: Create a Navigation Bar',
+          taTitle: 'நாள் 1: ஒரு நேர்த்தியான Navigation Bar உருவாக்குங்கள்',
+          instructions: 'இடதுபுறம் உங்கள் பிராண்ட் பெயரும், வலதுபுறம் 3 இணைப்புகள் (Home, Courses, Contact) கொண்ட ஒரு Flexbox Navigation Bar உருவாக்குங்கள்.',
+          expected: 'ஒரே நேர்க்கோட்டில் இடது மற்றும் வலது ஓரங்களில் உறுப்புகள் அழகாக அமைந்திருக்க வேண்டும்.',
+          hint: 'display: flex; justify-content: space-between; align-items: center; பயன்படுத்துங்கள்.',
+          solution: `<nav style="display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:#0f172a;color:white;border-radius:12px;">\n  <strong style="color:#38bdf8;">MJ WEB</strong>\n  <div style="display:flex;gap:16px;">\n    <a href="#" style="color:white;text-decoration:none;">Home</a>\n    <a href="#" style="color:white;text-decoration:none;">Courses</a>\n    <a href="#" style="color:white;text-decoration:none;">Contact</a>\n  </div>\n</nav>`
+        },
+        {
+          day: 2,
+          title: 'Day 2: Create a Hero Section',
+          taTitle: 'நாள் 2: வாடிக்கையாளர்களை ஈர்க்கும் Hero Section',
+          instructions: 'ஒரு பெரிய தலைப்பு (H1), துணை விளக்கம் (P) மற்றும் Gradient நிறத்தில் ஒரு "Get Started" பட்டன் கொண்ட Hero Section உருவாக்குங்கள்.',
+          expected: 'மையப்படுத்தப்பட்ட (Centered) எழுத்துக்கள் மற்றும் தெளிவான Call-To-Action பட்டன்.',
+          hint: 'text-align: center; padding: 48px 20px; மற்றும் linear-gradient பயன்படுத்துங்கள்.',
+          solution: `<section style="text-align:center;padding:48px 20px;background:#080d1e;color:white;border-radius:16px;">\n  <h1 style="font-size:28px;">தமிழில் வெப் டெவலப்மென்ட் கற்றுக்கொள்ளுங்கள்</h1>\n  <p style="color:#94a3b8;margin:12px 0 24px;">சொந்தமாக தொழில்முறை வெப்சைட்களை உருவாக்கும் திறனைப் பெறுங்கள்.</p>\n  <button style="background:linear-gradient(90deg,#3b82f6,#8b5cf6);color:white;border:none;padding:14px 28px;border-radius:10px;font-weight:bold;">Get Started →</button>\n</section>`
+        },
+        {
+          day: 3,
+          title: 'Day 3: Create a Product Card',
+          taTitle: 'நாள் 3: அழகான Product Card உருவாக்குங்கள்',
+          instructions: 'தள்ளுபடி பேட்ஜ், பொருளின் பெயர், விளக்கம், விலை (₹) மற்றும் "Buy Now" பட்டன் கொண்ட கார்டு வடிவமைக்கவும்.',
+          expected: 'வட்டமான மூலைகள் (border-radius), உள்ளே போதிய padding மற்றும் தெளிவான விலை கொண்ட கார்டு.',
+          hint: 'max-width: 320px; background: #0f172a; border-radius: 16px; padding: 24px;',
+          solution: `<div style="max-width:320px;background:#0f172a;color:white;padding:24px;border-radius:16px;border:1px solid #334155;">\n  <span style="background:#10b981;color:#022c22;padding:4px 10px;border-radius:6px;font-size:12px;font-weight:bold;">BESTSELLER</span>\n  <h3 style="margin:14px 0 8px;">Web Mastery eBook</h3>\n  <p style="color:#94a3b8;font-size:14px;">HTML, CSS, JS முழுமையான தமிழ் கையேடு.</p>\n  <p style="font-size:24px;font-weight:bold;color:#38bdf8;">₹499</p>\n  <button style="width:100%;background:#3b82f6;color:white;border:none;padding:12px;border-radius:10px;font-weight:bold;">Buy Now</button>\n</div>`
+        },
+        {
+          day: 4,
+          title: 'Day 4: Build a Responsive 3-Card Layout',
+          taTitle: 'நாள் 4: மொபைல் & டெஸ்க்டாப் Responsive Grid',
+          instructions: 'CSS Grid பயன்படுத்தி பெரிய திரையில் 3 கார்டுகளாகவும், சிறிய மொபைல் திரையில் 1 கார்டாகவும் மாறும் அமைப்பை உருவாக்குங்கள்.',
+          expected: 'திரை சுருங்கும்போது கார்டுகள் தானாக கீழே வரிசைப்பட வேண்டும்.',
+          hint: 'display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;',
+          solution: `<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;">\n  <div style="background:#1e293b;color:white;padding:20px;border-radius:12px;">வேகமான தளம்</div>\n  <div style="background:#1e293b;color:white;padding:20px;border-radius:12px;">மொபைல் நட்பு</div>\n  <div style="background:#1e293b;color:white;padding:20px;border-radius:12px;">SEO தயார்</div>\n</div>`
+        },
+        {
+          day: 5,
+          title: 'Day 5: Create a Pricing Section',
+          taTitle: 'நாள் 5: 2-திட்ட Pricing ஒப்பீட்டுப் பகுதி',
+          instructions: 'Basic (₹4,999) மற்றும் Pro (₹9,999 - Popular) ஆகிய இரண்டு திட்டங்களைக் கொண்ட Pricing பிரிவை உருவாக்குங்கள்.',
+          expected: 'Pro திட்டம் தனித்துவமான பார்டர் நிறத்துடன் சிறப்பாகத் தெரிய வேண்டும்.',
+          hint: 'Pro கார்டிற்கு border: 2px solid #8b5cf6; கொடுங்கள்.',
+          solution: `<div style="display:flex;gap:16px;flex-wrap:wrap;">\n  <div style="flex:1;min-width:220px;background:#0f172a;color:white;padding:24px;border-radius:14px;border:1px solid #334155;">\n    <h3>Basic</h3><h2>₹4,999</h2><p>1 Landing Page + WhatsApp</p>\n  </div>\n  <div style="flex:1;min-width:220px;background:#0f172a;color:white;padding:24px;border-radius:14px;border:2px solid #8b5cf6;">\n    <span style="color:#a78bfa;font-size:12px;font-weight:bold;">★ MOST POPULAR</span>\n    <h3>Pro Business</h3><h2>₹9,999</h2><p>5 Pages + SEO + Custom Domain</p>\n  </div>\n</div>`
+        },
+        {
+          day: 6,
+          title: 'Day 6: Add JavaScript Interactions',
+          taTitle: 'நாள் 6: JavaScript மூலம் நேரடி செயல்பாடு',
+          instructions: 'ஒரு பட்டனை அழுத்தும்போது விருப்பக் குறியீடு (Like Count) 1 அதிகரிக்கும் Interactive பட்டன் உருவாக்குங்கள்.',
+          expected: 'பட்டனை அழுத்தும் ஒவ்வொரு முறையும் எண் 0, 1, 2... என மாற வேண்டும்.',
+          hint: 'let count = 0; பயன்படுத்துங்கள்.',
+          solution: `<button id="likeBtn" style="background:#ec4899;color:white;border:none;padding:12px 20px;border-radius:10px;font-weight:bold;cursor:pointer;">❤️ Likes: 0</button>\n<script>\n  let likes = 0;\n  document.getElementById('likeBtn').onclick = function() {\n    likes++;\n    this.innerText = '❤️ Likes: ' + likes;\n  };\n<\/script>`
+        },
+        {
+          day: 7,
+          title: 'Day 7: Build a Complete Mini Landing Page',
+          taTitle: 'நாள் 7: முழுமையான Mini Landing Page சவால்',
+          instructions: 'Navbar, Hero Section மற்றும் Footer ஆகிய மூன்றும் இணைந்த ஒரு முழுமையான சிறிய Landing Page உருவாக்குங்கள்.',
+          expected: 'மேலிருந்து கீழ் வரை முழுமையான கட்டமைப்பு கொண்ட வெப்சைட்.',
+          hint: '<header>, <main>, <footer> டேக்குகளைப் பயன்படுத்துங்கள்.',
+          solution: `<div style="font-family:sans-serif;background:#080d1e;color:white;border-radius:16px;overflow:hidden;">\n  <header style="padding:16px 24px;background:#0f172a;display:flex;justify-content:space-between;"><strong>MJ ACADEMY</strong><span>Chennai</span></header>\n  <main style="padding:48px 24px;text-align:center;"><h1>உங்கள் கனவு வெப்சைட்டை உருவாக்குங்கள்</h1><p style="color:#94a3b8;">இன்றே கற்றுக்கொள்ளத் தொடங்குங்கள்.</p></main>\n  <footer style="padding:16px;text-align:center;background:#0f172a;color:#64748b;font-size:12px;">© 2026 MJ WEB SCHOOL</footer>\n</div>`
+        }
+      ],
+
+      quizzes: {
+        'HTML': [
+          { q: 'HTML-ன் சரியான விரிவாக்கம் என்ன?', options: ['HyperText Markup Language', 'HighTech Modern Language', 'Hyperlink Text Management'], answer: 0, explain: 'HTML என்பது HyperText Markup Language. இது வெப்சைட்டின் அடிப்படை கட்டமைப்பை உருவாக்குகிறது.' },
+          { q: 'ஒரு பக்கத்தின் மிக முக்கியமான பெரிய தலைப்பிற்கு எந்த டேக் பயன்படுகிறது?', options: ['<h6>', '<head>', '<h1>'], answer: 2, explain: '<h1> டேக் மிக முக்கியமான முதன்மைத் தலைப்பிற்குப் பயன்படுகிறது (ஒரு பக்கத்தில் ஒரு <h1> இருப்பது SEO-க்கு சிறந்தது).' },
+          { q: 'படங்களை (Images) வெப்சைட்டில் காட்ட எந்த attribute அவசியம்?', options: ['href', 'src', 'link'], answer: 1, explain: '<img src="image.jpg" alt="..." /> என்பதில் src படத்தின் முகவரியைக் குறிக்கிறது.' }
+        ],
+        'CSS': [
+          { q: 'ஒரு பெட்டியின் (Box) உள்ளே இடைவெளி விட எந்த property பயன்படுகிறது?', options: ['margin', 'padding', 'border'], answer: 1, explain: 'Padding என்பது உள்ளடக்கத்திற்கும் பார்டருக்கும் இடையே உள்ள உள் இடைவெளி; Margin வெளி இடைவெளி.' },
+          { q: 'உறுப்புகளை ஒரே வரிசையில் நேர்த்தியாக அடுக்க எது சிறந்தது?', options: ['display: flex', 'display: inline', 'float: left'], answer: 0, explain: 'Flexbox (display: flex) நவீன மற்றும் எளிமையான வரிசைப்படுத்தல் முறையாகும்.' },
+          { q: 'பெட்டியின் மூலைகளை வட்டமாக மாற்ற எந்த property பயன்படுகிறது?', options: ['corner-style', 'border-radius', 'box-round'], answer: 1, explain: 'border-radius: 12px; மூலம் மூலைகளை வட்டமாக மாற்றலாம்.' }
+        ],
+        'JavaScript': [
+          { q: 'மதிப்பை மாற்ற முடியாத மாறியை (Constant) உருவாக்க எது பயன்படுகிறது?', options: ['let', 'const', 'var'], answer: 1, explain: 'const மூலம் உருவாக்கப்படும் மாறியின் மதிப்பை மீண்டும் மாற்ற முடியாது.' },
+          { q: 'Browser-ல் நிரந்தரமாக டேட்டாவைச் சேமிக்க எது பயன்படுகிறது?', options: ['sessionCache', 'localStorage', 'tempMemory'], answer: 1, explain: 'localStorage பக்கத்தை Refresh செய்தாலும் தகவல்களை Browser-ல் சேமித்து வைத்திருக்கும்.' },
+          { q: 'பட்டன் கிளிக் செய்வதை கவனிக்க எந்த method பயன்படுகிறது?', options: ['addEventListener', 'watchClick', 'onButtonPress'], answer: 0, explain: 'element.addEventListener("click", ...) மூலம் பயனர் செயல்களைக் கையாளலாம்.' }
+        ],
+        'Responsive Design': [
+          { q: 'மொபைல் திரைக்கு ஏற்ப CSS மாற்றங்களை எழுத எது பயன்படுகிறது?', options: ['@media queries', '@screen-fix', '@mobile-only'], answer: 0, explain: '@media (min-width: 768px) போன்ற Media Queries மூலம் திரை அளவிற்கு ஏற்ப வடிவமைப்பை மாற்றலாம்.' },
+          { q: 'மொபைலில் பக்கவாட்டு ஸ்க்ரோல் (Horizontal Scroll) வராமல் தடுக்க எதைத் தவிர்க்க வேண்டும்?', options: ['max-width: 100%', 'Fixed width like 1200px', 'Flexbox'], answer: 1, explain: 'நிலையான பெரிய அகலம் (1200px) கொடுத்தால் சிறிய மொபைல் திரையில் பக்கம் உடைந்து பக்கவாட்டில் நகரும்.' }
+        ],
+        'Landing Page Design': [
+          { q: 'CTA என்பதன் விரிவாக்கம் என்ன?', options: ['Call To Action', 'Code Text Area', 'Customer Target Alert'], answer: 0, explain: 'Call To Action (எ.கா: "இப்போதே ஆர்டர் செய்") என்பது பயனரை அடுத்த கட்ட நடவடிக்கை எடுக்கத் தூண்டும் பட்டன்.' },
+          { q: 'Landing Page-ன் முதன்மை நோக்கம் என்ன?', options: ['அதிக அனிமேஷன் காட்டுவது', 'பார்வையாளரை வாடிக்கையாளராக மாற்றுவது (Conversion)', 'நிறைய பக்கங்களை இணைப்பது'], answer: 1, explain: 'தெளிவான செய்தி மற்றும் CTA மூலம் பார்வையாளரை வாடிக்கையாளராக மாற்றுவதே Landing Page-ன் நோக்கம்.' }
+        ],
+        'AI Prompting': [
+          { q: 'AI-யிடம் சிறந்த வெப்சைட் கோட் பெற பிராம்ட்டில் எதைக் குறிப்பிட வேண்டும்?', options: ['"Make a website" என்று மட்டும்', 'தொழில் வகை, பிரிவுகள், நிறம் மற்றும் Mobile Responsive தேவை', 'எதுவும் தேவையில்லை'], answer: 1, explain: 'தெளிவான Role, தொழில் வகை, தேவையான பிரிவுகள் மற்றும் Responsive விதிகளைக் கூறினால் AI துல்லியமான கோட் தரும்.' }
+        ],
+        'GitHub': [
+          { q: 'GitHub Pages-ல் வெப்சைட் தானாகத் திறக்க பிரதான HTML கோப்பின் பெயர் என்னவாக இருக்க வேண்டும்?', options: ['home.html', 'index.html', 'main.html'], answer: 1, explain: 'அனைத்து வெப் சர்வர்களும் இயல்பாக index.html கோப்பையே முதலில் தேடும்.' }
+        ],
+        'Vercel': [
+          { q: 'Vercel-ன் முக்கிய சிறப்பம்சம் என்ன?', options: ['இலவச HTTPS SSL மற்றும் GitHub இணைப்பு மூலம் தானியங்கி Deployment', 'படங்களை எடிட் செய்வது', 'கட்டண சர்வர் மட்டுமே'], answer: 0, explain: 'Vercel-ல் GitHub Repository-ஐ இணைத்தால் ஒவ்வொரு மாற்றத்திற்கும் சில நொடிகளில் இலவச HTTPS லிங்க் புதுப்பிக்கப்படும்.' }
+        ]
+      },
+
+      freelancing: [
+        {
+          title: '1. உள்ளூர் வணிகங்களை அணுகுவது எப்படி? (Finding Local Clients)',
+          content: 'உங்கள் ஊரில் உள்ள கிளினிக்குகள், பேக்கரிகள், ஜிம்கள், ரியல் எஸ்டேட் ஏஜென்ட்கள், பெயிண்ட் கடைகள் மற்றும் பயிற்சி மையங்களுக்கு Google Maps-ல் தேடிப் பாருங்கள். பலருக்கு வெப்சைட் இருக்காது அல்லது பழைய மொபைல் நட்பு இல்லாத தளம் இருக்கும். அவர்களுக்கு ஒரு இலவச Demo Landing Page உருவாக்கி WhatsApp-ல் அனுப்பினால் எளிதில் ஆர்டர் கிடைக்கும்.',
+          templateTitle: 'Sample WhatsApp Pitch Message (மாதிரி செய்தி)',
+          template: `வணக்கம் [Client Name] சார்/மேடம்! 🙏\nநான் [உங்கள் பெயர்], Web Developer.\nGoogle-ல் உங்கள் [Business Name] பார்த்தேன் — உங்கள் சேவைகள் மிகவும் சிறப்பாக உள்ளன.\nஉங்கள் தொழிலுக்கு வாடிக்கையாளர்களை இன்னும் அதிகரிக்க ஒரு நவீன Mobile-Friendly Landing Page & WhatsApp ஆர்டர் மாதிரி (Demo) உருவாக்கியுள்ளேன்.\nஇலவசமாக அந்த Demo லிங்கை அனுப்பலாமா?`
+        },
+        {
+          title: '2. ப்ராஜெக்ட் விலை நிர்ணயம் (Project Pricing Guide)',
+          content: 'ஆரம்ப நிலையில் குறைந்த விலைக்கு வேலை செய்வதை விட மதிப்பிற்கு ஏற்ப விலை நிர்ணயம் செய்யுங்கள்:\n• Single Landing Page (WhatsApp Integration): ₹4,999 – ₹7,999\n• 5-Page Business Website + Basic SEO: ₹9,999 – ₹14,999\n• E-Commerce Catalogue / Custom Calculator Site: ₹15,000 – ₹25,000\n• Monthly Maintenance (உள்ளடக்க மாற்றம் & கண்காணிப்பு): ₹999 / மாதம்',
+          templateTitle: 'Professional Quotation Template (விலைப்பட்டியல் மாதிரி)',
+          template: `PROJECT QUOTATION — MJ WEB STUDIO\nClient: [Client Business Name]\nDeliverables:\n1. Custom Responsive Landing Page (Mobile + Desktop)\n2. Direct WhatsApp Inquiry Integration\n3. On-Page SEO Setup & Fast Loading Optimization\n4. Free Deployment on Vercel / Custom Domain Setup\n\nTotal Investment: ₹7,999 (50% Advance: ₹4,000 | 50% on Delivery: ₹3,999)\nDelivery Timeline: 4 Working Days\nRevisions Included: 2 Rounds Free`
+        },
+        {
+          title: '3. திருத்தங்கள் (Revisions) & ப்ராஜெக்ட் ஒப்படைப்பு (Delivery)',
+          content: 'ப்ராஜெக்ட் தொடங்கும் முன்பே "2 சுற்று இலவச திருத்தங்கள் (2 Free Revisions)" என்று தெளிவாகக் கூறுங்கள். அனைத்துப் படங்கள் மற்றும் எழுத்துக்களை முன்பே வாங்கி விடுங்கள். இறுதித் தொகை பெற்ற பிறகு Custom Domain இணைத்து, சோதனை செய்து ஒப்படைக்கவும்.',
+          templateTitle: 'Client Handover Checklist (ஒப்படைப்பு பட்டியல்)',
+          template: `✓ அனைத்து மொபைல் மற்றும் டெஸ்க்டாப் திரைகளில் சோதனை செய்யப்பட்டது\n✓ WhatsApp எண் மற்றும் Contact Form சரிபார்க்கப்பட்டது\n✓ SEO Title, Description மற்றும் Favicon இணைக்கப்பட்டது\n✓ SSL (https://) பாதுகாப்பு உறுதி செய்யப்பட்டது\n✓ Client-க்கு Live URL மற்றும் உரிமை விவரங்கள் வழங்கப்பட்டது`
+        }
+      ]
+    };
+
+    /* ==========================================================================
+       MODULE 2: STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+       ========================================================================== */
+    const STORAGE_KEY = 'mj_web_school_state_v1';
+
+    const DEFAULT_STATE = {
+      currentView: 'dashboard',
+      langMode: 'ta', // 'ta' (Tamil + English) | 'en' (English primary)
+      theme: 'dark',
+      fontSize: '16px',
+      completedLessons: [],
+      completedProjects: [],
+      completedChallenges: [],
+      quizScores: {},
+      recentLessons: ['l1-1'],
+      lastVisitedLesson: 'l1-1',
+      streak: 1,
+      lastVisitDate: new Date().toDateString(),
+      playgroundCode: {
+        html: DATA.playgroundTemplates.basic.html,
+        css: DATA.playgroundTemplates.basic.css,
+        js: DATA.playgroundTemplates.basic.js
+      }
+    };
+
+    let State = loadState();
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...DEFAULT_STATE };
+        const parsed = JSON.parse(raw);
+        const merged = { ...DEFAULT_STATE, ...parsed };
+        // Update streak logic
+        const today = new Date().toDateString();
+        if (merged.lastVisitDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          merged.streak = (merged.lastVisitDate === yesterday) ? (merged.streak + 1) : 1;
+          merged.lastVisitDate = today;
+        }
+        return merged;
+      } catch (e) {
+        return { ...DEFAULT_STATE };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(State));
+      } catch (e) {
+        console.warn('LocalStorage unavailable:', e);
+      }
+      updateGlobalProgressUI();
+    }
+
+    /* ==========================================================================
+       MODULE 3: CORE APPLICATION CONTROLLER
+       ========================================================================== */
+    const App = {
+      editors: { html: null, css: null, js: null },
+      activeLessonId: null,
+      activeProjectId: null,
+      quizSession: { category: 'HTML', index: 0, score: 0, answered: false, finished: false },
+
+      init() {
+        this.applyTheme(State.theme);
+        this.applyFontSize(State.fontSize);
+        this.renderSidebar();
+        updateGlobalProgressUI();
+        this.navigate(State.currentView || 'dashboard', false);
+
+        // Check CDN availability for graceful fallback notice
+        window.addEventListener('offline', () => {
+          document.getElementById('fallback-banner').classList.remove('hidden');
+        });
+      },
+
+      toast(message, type = 'success') {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        const colors = type === 'error'
+          ? 'bg-rose-600/95 border-rose-400 text-white'
+          : 'bg-slate-900/95 border-electric-500/50 text-white';
+        el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300 ${colors}`;
+        el.innerHTML = `<span>${type === 'error' ? '⚠️' : '✅'}</span><span>${message}</span>`;
+        container.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          setTimeout(() => el.remove(), 300);
+        }, 2800);
+      },
+
+      copyText(text, label = 'Copied to clipboard!') {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => this.toast(label)).catch(() => this.fallbackCopy(text, label));
+        } else {
+          this.fallbackCopy(text, label);
+        }
+      },
+
+      fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          this.toast(label);
+        } catch (e) {
+          this.toast('Copy failed — please select and copy manually.', 'error');
+        }
+        ta.remove();
+      },
+
+      toggleMobileSidebar(open) {
+        const sidebar = document.getElementById('sidebar');
+        const backdrop = document.getElementById('sidebar-backdrop');
+        if (open) {
+          sidebar.classList.remove('-translate-x-full');
+          backdrop.classList.remove('hidden');
+        } else {
+          sidebar.classList.add('-translate-x-full');
+          backdrop.classList.add('hidden');
+        }
+      },
+
+      toggleLanguage() {
+        State.langMode = State.langMode === 'ta' ? 'en' : 'ta';
+        saveState();
+        const btn = document.getElementById('lang-toggle-btn');
+        btn.innerText = State.langMode === 'ta' ? '🌐 தமிழ் + EN' : '🌐 EN + தமிழ்';
+        this.renderSidebar();
+        this.navigate(State.currentView, false);
+        this.toast(State.langMode === 'ta' ? 'தமிழ் முதன்மை மொழி இயக்கப்பட்டது' : 'English primary view enabled');
+      },
+
+      applyTheme(theme) {
+        State.theme = theme;
+        const html = document.documentElement;
+        if (theme === 'dark') {
+          html.classList.add('dark');
+          document.body.className = 'bg-navy-950 text-slate-100 transition-colors duration-200 selection:bg-electric-500 selection:text-white';
+        } else {
+          html.classList.remove('dark');
+          document.body.className = 'bg-slate-100 text-slate-900 transition-colors duration-200 selection:bg-electric-500 selection:text-white';
+        }
+      },
+
+      applyFontSize(size) {
+        State.fontSize = size;
+        document.documentElement.style.setProperty('--base-font-size', size);
+      },
+
+      renderSidebar() {
+        const nav = document.getElementById('sidebar-nav');
+        nav.innerHTML = DATA.navItems.map(item => {
+          const active = State.currentView === item.id;
+          const subLabel = State.langMode === 'ta' ? item.ta : item.label;
+          return `
+            <button onclick="App.navigate('${item.id}')"
+              class="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-left transition-all duration-150 ${
+                active
+                  ? 'bg-gradient-to-r from-electric-600/25 to-violet-600/25 text-white border border-electric-500/40 shadow-sm'
+                  : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
+              }">
+              <span class="text-base shrink-0">${item.icon}</span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs sm:text-[13px] font-semibold truncate">${item.label}</div>
+                <div class="text-[10px] ${active ? 'text-electric-300' : 'text-slate-500'} truncate">${subLabel}</div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      },
+
+      navigate(viewId, closeMobile = true) {
+        State.currentView = viewId;
+        saveState();
+        if (closeMobile) this.toggleMobileSidebar(false);
+        this.renderSidebar();
+
+        const navItem = DATA.navItems.find(n => n.id === viewId) || DATA.navItems[0];
+        document.getElementById('header-section-title').innerText = `${navItem.icon} ${navItem.label}`;
+
+        const main = document.getElementById('main-content');
+        main.classList.remove('view-animate');
+        void main.offsetWidth;
+        main.classList.add('view-animate');
+
+        switch (viewId) {
+          case 'dashboard': main.innerHTML = Views.dashboard(); break;
+          case 'academy': main.innerHTML = Views.academy(); break;
+          case 'html-course': main.innerHTML = Views.filteredCourse('html', 'HTML Course — கட்டமைப்புப் பாடங்கள்', 'வெப்சைட்டின் அடிப்படை எலும்புக்கூடான HTML5-ஐ எளிய தமிழில் கற்றுக்கொள்ளுங்கள்.'); break;
+          case 'css-course': main.innerHTML = Views.filteredCourse('css', 'CSS Course — நவீன வடிவமைப்பு', 'Box Model, Flexbox, CSS Grid, Gradients மற்றும் Tailwind CSS மூலம் அழகான வடிவமைப்பை உருவாக்குங்கள்.'); break;
+          case 'js-course': main.innerHTML = Views.filteredCourse('js', 'JavaScript Course — நிரலாக்கம் & செயல்பாடு', 'Variables, Functions, DOM, Events மற்றும் LocalStorage மூலம் வெப்சைட்டிற்கு உயிர் கொடுங்கள்.'); break;
+          case 'landing-masterclass': main.innerHTML = Views.landingMasterclass(); break;
+          case 'responsive-design': main.innerHTML = Views.filteredCourse('responsive', 'Responsive Design — மொபைல் & டெஸ்க்டாப்', 'எல்லா திரை அளவுகளிலும் உடையாமல் அழகாகத் தெரியும் Mobile-First வெப்சைட்களை உருவாக்குங்கள்.'); break;
+          case 'prompt-library': main.innerHTML = Views.promptLibrary(); break;
+          case 'playground':
+            main.innerHTML = Views.playground();
+            this.initPlaygroundEditors();
+            break;
+          case 'projects': main.innerHTML = Views.projects(); break;
+          case 'challenges': main.innerHTML = Views.challenges(); break;
+          case 'quizzes': main.innerHTML = Views.quizzes(); break;
+          case 'github-vercel': main.innerHTML = Views.githubVercel(); break;
+          case 'freelancing': main.innerHTML = Views.freelancing(); break;
+          case 'progress': main.innerHTML = Views.progress(); break;
+          case 'settings': main.innerHTML = Views.settings(); break;
+          default: main.innerHTML = Views.dashboard();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      /* --- LESSON MODAL & COMPLETION --- */
+      openLesson(lessonId) {
+        const lesson = DATA.lessons.find(l => l.id === lessonId);
+        if (!lesson) return;
+        this.activeLessonId = lessonId;
+        State.lastVisitedLesson = lessonId;
+        State.recentLessons = [lessonId, ...State.recentLessons.filter(id => id !== lessonId)].slice(0, 4);
+        saveState();
+
+        const isDone = State.completedLessons.includes(lessonId);
+        document.getElementById('modal-lesson-badge').innerText = `LEVEL ${lesson.level} • ${lesson.category.toUpperCase()}`;
+        document.getElementById('modal-lesson-title').innerText = `${lesson.taTitle} (${lesson.title})`;
+
+        document.getElementById('modal-lesson-body').innerHTML = `
+          <div class="p-4 rounded-xl bg-electric-500/10 border border-electric-500/30">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-electric-400 mb-1.5">🇮🇳 எளிய தமிழ் விளக்கம் (Tamil Explanation)</h4>
+            <p class="text-slate-100 leading-relaxed">${lesson.tamil}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-violet-400 mb-1.5">🌐 English Technical Definition</h4>
+            <p class="text-slate-300 text-sm leading-relaxed">${lesson.english}</p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/25">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">💡 நடைமுறை உதாரணம் (Practical Everyday Example)</h4>
+            <p class="text-slate-200 text-sm">${lesson.example}</p>
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-2">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">💻 Code Example</h4>
+              <button onclick="App.copyText(DATA.lessons.find(x=>x.id==='${lesson.id}').code, 'Lesson code copied!')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">📋 Copy Code</button>
+            </div>
+            <pre class="p-4 rounded-xl bg-navy-950 border border-slate-800 text-xs sm:text-sm font-mono text-sky-300 overflow-x-auto"><code>${escapeHtml(lesson.code)}</code></pre>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/25">
+              <h4 class="text-xs font-bold text-emerald-400 mb-1">✅ Expected Output (எதிர்பார்க்கப்படும் விளைவு)</h4>
+              <p class="text-xs sm:text-sm text-slate-200">${lesson.expectedOutput}</p>
+            </div>
+            <div class="p-4 rounded-xl bg-rose-500/10 border border-rose-500/25">
+              <h4 class="text-xs font-bold text-rose-400 mb-1">⚠️ Common Mistakes (தவிர்க்க வேண்டிய தவறுகள்)</h4>
+              <p class="text-xs sm:text-sm text-slate-200">${lesson.mistakes}</p>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-violet-500/10 border border-violet-500/30">
+            <h4 class="text-xs font-bold text-violet-300 mb-1">🎯 Practice Task (பயிற்சிச் செயல்)</h4>
+            <p class="text-sm text-slate-100">${lesson.task}</p>
+          </div>
+        `;
+
+        const compBtn = document.getElementById('modal-complete-btn');
+        compBtn.innerText = isDone ? '✓ Completed (மீண்டும் மாற்று)' : '✓ Mark as Completed';
+        compBtn.onclick = () => this.toggleLessonComplete(lessonId);
+
+        document.getElementById('modal-try-playground-btn').onclick = () => {
+          this.closeLessonModal();
+          this.loadSnippetToPlayground(lesson.code);
+        };
+
+        const modal = document.getElementById('lesson-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      closeLessonModal() {
+        const modal = document.getElementById('lesson-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      },
+
+      toggleLessonComplete(lessonId) {
+        if (State.completedLessons.includes(lessonId)) {
+          State.completedLessons = State.completedLessons.filter(id => id !== lessonId);
+          this.toast('பாடம் முடிக்கப்படாததாக மாற்றப்பட்டது');
+        } else {
+          State.completedLessons.push(lessonId);
+          this.toast('வாழ்த்துக்கள்! பாடம் வெற்றிகரமாக முடிக்கப்பட்டது 🎉');
+        }
+        saveState();
+        this.openLesson(lessonId);
+        this.navigate(State.currentView, false);
+      },
+
+      /* --- PROJECT MODAL --- */
+      openProject(projectId) {
+        const proj = DATA.projects.find(p => p.id === projectId);
+        if (!proj) return;
+        this.activeProjectId = projectId;
+        const isDone = State.completedProjects.includes(projectId);
+
+        document.getElementById('modal-project-badge').innerText = `${proj.difficulty} • REAL-WORLD PROJECT`;
+        document.getElementById('modal-project-title').innerText = `${proj.taTitle} (${proj.title})`;
+
+        document.getElementById('modal-project-body').innerHTML = `
+          <div class="p-4 rounded-xl bg-violet-500/10 border border-violet-500/30">
+            <h4 class="text-xs font-bold text-violet-400 uppercase mb-1">🎯 Project Objective (நோக்கம்)</h4>
+            <p class="text-sm text-slate-100">${proj.objective}</p>
+          </div>
+
+          <div class="flex flex-wrap gap-2">
+            ${proj.skills.map(s => `<span class="px-3 py-1 rounded-full text-xs font-semibold bg-electric-500/15 text-electric-300 border border-electric-500/30">${s}</span>`).join('')}
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-800/70 border border-slate-700">
+            <h4 class="text-xs font-bold text-sky-400 uppercase mb-1">🎨 Design Reference & Final Outcome</h4>
+            <p class="text-sm text-slate-300">${proj.designRef}</p>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-white mb-2">📋 Step-by-Step Instructions (படிப்படியான வழிகாட்டி)</h4>
+            <ol class="space-y-2 list-decimal list-inside text-sm text-slate-200">
+              ${proj.steps.map(st => `<li class="p-2.5 rounded-lg bg-slate-900/80 border border-slate-800">${st}</li>`).join('')}
+            </ol>
+          </div>
+
+          <div>
+            <h4 class="text-sm font-bold text-emerald-400 mb-2">✅ Completion Checklist</h4>
+            <div class="grid sm:grid-cols-2 gap-2">
+              ${proj.checklist.map(item => `
+                <label class="flex items-center gap-2 p-2.5 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-300">
+                  <input type="checkbox" class="accent-emerald-500 w-4 h-4" />
+                  <span>${item}</span>
+                </label>
+              `).join('')}
+            </div>
+          </div>
+        `;
+
+        const compBtn = document.getElementById('modal-project-complete-btn');
+        compBtn.innerText = isDone ? '✓ Completed (Project Done)' : '✓ Mark Project Completed';
+        compBtn.onclick = () => {
+          if (State.completedProjects.includes(projectId)) {
+            State.completedProjects = State.completedProjects.filter(id => id !== projectId);
+          } else {
+            State.completedProjects.push(projectId);
+            this.toast('ப்ராஜெக்ட் வெற்றிகரமாக முடிக்கப்பட்டது! 🏆');
+          }
+          saveState();
+          this.openProject(projectId);
+          if (State.currentView === 'projects') this.navigate('projects', false);
+        };
+
+        document.getElementById('modal-project-playground-btn').onclick = () => {
+          this.closeProjectModal();
+          this.loadPlaygroundTemplate(proj.starterTemplate);
+        };
+
+        const modal = document.getElementById('project-modal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      },
+
+      closeProjectModal() {
+        const modal = document.getElementById('project-modal');
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      },
+
+      /* --- PLAYGROUND CONTROLS --- */
+      loadSnippetToPlayground(codeSnippet) {
+        State.playgroundCode = {
+          html: codeSnippet,
+          css: 'body { font-family: system-ui, sans-serif; background: #080d1e; color: #f8fafc; padding: 24px; }',
+          js: '// உங்கள் JavaScript கோடை இங்கே எழுதுங்கள்'
+        };
+        saveState();
+        this.navigate('playground');
+        this.toast('பாடத்தின் கோட் Playground-ல் ஏற்றப்பட்டது!');
+      },
+
+      loadPlaygroundTemplate(tplKey) {
+        const tpl = DATA.playgroundTemplates[tplKey] || DATA.playgroundTemplates.basic;
+        State.playgroundCode = { html: tpl.html, css: tpl.css, js: tpl.js };
+        saveState();
+        if (State.currentView !== 'playground') {
+          this.navigate('playground');
+        } else {
+          this.setEditorValues(tpl.html, tpl.css, tpl.js);
+          this.runPlayground();
+          const descEl = document.getElementById('tpl-tamil-desc');
+          if (descEl) descEl.innerText = tpl.taDesc;
+        }
+        this.toast(`Template loaded: ${tpl.name}`);
+      },
+
+      initPlaygroundEditors() {
+        const htmlTa = document.getElementById('pg-html');
+        const cssTa = document.getElementById('pg-css');
+        const jsTa = document.getElementById('pg-js');
+        if (!htmlTa || !cssTa || !jsTa) return;
+
+        htmlTa.value = State.playgroundCode.html;
+        cssTa.value = State.playgroundCode.css;
+        jsTa.value = State.playgroundCode.js;
+
+        if (typeof CodeMirror !== 'undefined') {
+          this.editors.html = CodeMirror.fromTextArea(htmlTa, { mode: 'htmlmixed', theme: 'dracula', lineNumbers: true, lineWrapping: true });
+          this.editors.css = CodeMirror.fromTextArea(cssTa, { mode: 'css', theme: 'dracula', lineNumbers: true, lineWrapping: true });
+          this.editors.js = CodeMirror.fromTextArea(jsTa, { mode: 'javascript', theme: 'dracula', lineNumbers: true, lineWrapping: true });
+
+          [this.editors.html, this.editors.css, this.editors.js].forEach(ed => {
+            ed.on('change', () => this.runPlayground());
+          });
+        } else {
+          this.editors = { html: null, css: null, js: null };
+          [htmlTa, cssTa, jsTa].forEach(ta => ta.addEventListener('input', () => this.runPlayground()));
+        }
+        this.runPlayground();
+      },
+
+      getEditorValues() {
+        if (this.editors.html) {
+          return {
+            html: this.editors.html.getValue(),
+            css: this.editors.css.getValue(),
+            js: this.editors.js.getValue()
+          };
+        }
+        return {
+          html: document.getElementById('pg-html')?.value || '',
+          css: document.getElementById('pg-css')?.value || '',
+          js: document.getElementById('pg-js')?.value || ''
+        };
+      },
+
+      setEditorValues(html, css, js) {
+        if (this.editors.html) {
+          this.editors.html.setValue(html);
+          this.editors.css.setValue(css);
+          this.editors.js.setValue(js);
+        } else {
+          if (document.getElementById('pg-html')) document.getElementById('pg-html').value = html;
+          if (document.getElementById('pg-css')) document.getElementById('pg-css').value = css;
+          if (document.getElementById('pg-js')) document.getElementById('pg-js').value = js;
+        }
+      },
+
+      runPlayground() {
+        const { html, css, js } = this.getEditorValues();
+        State.playgroundCode = { html, css, js };
+        saveState();
+
+        const iframe = document.getElementById('pg-preview-frame');
+        if (!iframe) return;
+
+        // Safe sandboxed srcdoc execution
+        const srcDoc = `<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>${css}</style>
+</head>
+<body>
+  ${html}
+  <script>
+    try {
+      ${js}
+    } catch (err) {
+      document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f87171;background:#450a0a;padding:10px;border-radius:8px;margin-top:16px;font-size:12px;">JS Error: ' + err.message + '</pre>');
+    }
+  <\/script>
+</body>
+</html>`;
+        iframe.srcdoc = srcDoc;
+      },
+
+      resetPlayground() {
+        this.loadPlaygroundTemplate('basic');
+      },
+
+      clearPlayground() {
+        this.setEditorValues('', '', '');
+        this.runPlayground();
+        this.toast('Editor cleared');
+      },
+
+      copyFullPlaygroundCode() {
+        const { html, css, js } = this.getEditorValues();
+        const full = `<!DOCTYPE html>\n<html lang="ta">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>MJ Web School Project</title>\n  <style>\n${css}\n  </style>\n</head>\n<body>\n${html}\n  <script>\n${js}\n  <\/script>\n</body>\n</html>`;
+        this.copyText(full, 'Complete HTML5 file copied!');
+      },
+
+      downloadPlaygroundHtml() {
+        const { html, css, js } = this.getEditorValues();
+        const full = `<!DOCTYPE html>\n<html lang="ta">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>MJ Web School Project</title>\n  <style>\n${css}\n  </style>\n</head>\n<body>\n${html}\n  <script>\n${js}\n  <\/script>\n</body>\n</html>`;
+        const blob = new Blob([full], { type: 'text/html' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        a.click();
+        URL.revokeObjectURL(url);
+        this.toast('index.html பதிவிறக்கம் செய்யப்பட்டது!');
+      },
+
+      setPreviewViewport(mode) {
+        const frame = document.getElementById('pg-preview-frame');
+        const mBtn = document.getElementById('vp-mobile-btn');
+        const dBtn = document.getElementById('vp-desktop-btn');
+        if (!frame) return;
+        if (mode === 'mobile') {
+          frame.style.width = '375px';
+          mBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-electric-600 text-white';
+          dBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300';
+        } else {
+          frame.style.width = '100%';
+          dBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-electric-600 text-white';
+          mBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300';
+        }
+      },
+
+      /* --- PROMPT LIBRARY FILTER & BUILDER --- */
+      filterPrompts() {
+        const query = (document.getElementById('prompt-search')?.value || '').toLowerCase();
+        const cat = document.getElementById('prompt-category')?.value || 'ALL';
+        const cards = document.querySelectorAll('.prompt-card-item');
+        let visibleCount = 0;
+        cards.forEach(card => {
+          const title = card.dataset.title;
+          const category = card.dataset.category;
+          const matchSearch = title.includes(query) || category.toLowerCase().includes(query);
+          const matchCat = cat === 'ALL' || category === cat;
+          if (matchSearch && matchCat) {
+            card.classList.remove('hidden');
+            visibleCount++;
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+        const counter = document.getElementById('prompt-count-label');
+        if (counter) counter.innerText = `Showing ${visibleCount} of ${DATA.prompts.length} Prompts`;
+      },
+
+      buildCustomPrompt() {
+        const siteType = document.getElementById('pb-type').value;
+        const style = document.getElementById('pb-style').value;
+        const tech = document.getElementById('pb-tech').value;
+        const checkedFeatures = Array.from(document.querySelectorAll('.pb-feat:checked')).map(el => el.value);
+        const featuresText = checkedFeatures.length ? checkedFeatures.join(', ') : 'Hero Section, Benefits, Pricing, Contact Form';
+
+        const generated = `Act as an expert UI/UX Designer and Senior Frontend Developer.\nBuild a complete, production-ready, mobile-first responsive ${siteType} using ${tech}.\n\nDesign Style:\n- ${style}\n- Clean visual hierarchy, accessible contrast, and smooth hover transitions\n- Zero horizontal overflow on mobile (360px) and desktop\n\nRequired Sections & Features:\n- ${featuresText}\n- Clear Tamil + English friendly headings and strong Call-To-Action (CTA) buttons\n\nDeliver clean, well-commented code ready to deploy on GitHub Pages or Vercel.`;
+
+        const outBox = document.getElementById('pb-output');
+        outBox.value = generated;
+        this.toast('உங்கள் தனிப்பயன் AI Prompt உருவாக்கப்பட்டது!');
+      },
+
+      /* --- CHALLENGES --- */
+      toggleChallengeComplete(day) {
+        if (State.completedChallenges.includes(day)) {
+          State.completedChallenges = State.completedChallenges.filter(d => d !== day);
+        } else {
+          State.completedChallenges.push(day);
+          this.toast(`Day ${day} Challenge Completed! 🔥`);
+        }
+        saveState();
+        this.navigate('challenges', false);
+      },
+
+      /* --- QUIZZES --- */
+      selectQuizCategory(cat) {
+        this.quizSession = { category: cat, index: 0, score: 0, answered: false, finished: false };
+        this.navigate('quizzes', false);
+      },
+
+      answerQuiz(optionIdx) {
+        if (this.quizSession.answered) return;
+        const questions = DATA.quizzes[this.quizSession.category];
+        const currentQ = questions[this.quizSession.index];
+        this.quizSession.answered = true;
+        this.quizSession.selected = optionIdx;
+        if (optionIdx === currentQ.answer) {
+          this.quizSession.score++;
+        }
+        this.navigate('quizzes', false);
+      },
+
+      nextQuizQuestion() {
+        const questions = DATA.quizzes[this.quizSession.category];
+        if (this.quizSession.index + 1 < questions.length) {
+          this.quizSession.index++;
+          this.quizSession.answered = false;
+          this.quizSession.selected = null;
+        } else {
+          this.quizSession.finished = true;
+          const pct = Math.round((this.quizSession.score / questions.length) * 100);
+          State.quizScores[this.quizSession.category] = Math.max(State.quizScores[this.quizSession.category] || 0, pct);
+          saveState();
+        }
+        this.navigate('quizzes', false);
+      },
+
+      /* --- DATA EXPORT / IMPORT / RESET --- */
+      exportProgressJSON() {
+        const blob = new Blob([JSON.stringify(State, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `mj-web-school-progress-${new Date().toISOString().slice(0,10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        this.toast('Progress JSON exported successfully!');
+      },
+
+      importProgressJSON(event) {
+        const file = event.target.files?.[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          try {
+            const imported = JSON.parse(e.target.result);
+            if (!Array.isArray(imported.completedLessons)) throw new Error('Invalid format');
+            State = { ...DEFAULT_STATE, ...imported };
+            saveState();
+            this.navigate(State.currentView, false);
+            this.toast('Progress data imported successfully! 🎉');
+          } catch (err) {
+            this.toast('Invalid JSON file format.', 'error');
+          }
+        };
+        reader.readAsText(file);
+      },
+
+      resetAllProgress() {
+        if (!confirm('உங்கள் அனைத்து கற்றல் முன்னேற்றத்தையும் (Lessons, Quizzes, Challenges) மீட்டமைக்க வேண்டுமா?')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        State = { ...DEFAULT_STATE };
+        saveState();
+        this.navigate('dashboard', false);
+        this.toast('All progress reset to zero.');
+      }
+    };
+
+    /* ==========================================================================
+       MODULE 4: HELPER UTILITIES
+       ========================================================================== */
+    function escapeHtml(str) {
+      return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function calculateOverallProgress() {
+      const totalItems = DATA.lessons.length + DATA.projects.length + DATA.challenges.length;
+      const doneItems = State.completedLessons.length + State.completedProjects.length + State.completedChallenges.length;
+      const pct = totalItems > 0 ? Math.round((doneItems / totalItems) * 100) : 0;
+
+      let currentLevel = 'Level 1: Beginner';
+      if (pct >= 80) currentLevel = 'Level 5: Pro Developer';
+      else if (pct >= 60) currentLevel = 'Level 4: Landing Page Master';
+      else if (pct >= 40) currentLevel = 'Level 3: JS Developer';
+      else if (pct >= 20) currentLevel = 'Level 2: Web Designer';
+
+      return { pct, currentLevel, doneItems, totalItems };
+    }
+
+    function updateGlobalProgressUI() {
+      const { pct, currentLevel } = calculateOverallProgress();
+      const bar = document.getElementById('sidebar-progress-bar');
+      const txt = document.getElementById('sidebar-progress-text');
+      const lvl = document.getElementById('sidebar-level-badge');
+      const strk = document.getElementById('header-streak');
+      if (bar) bar.style.width = `${pct}%`;
+      if (txt) txt.innerText = `${pct}%`;
+      if (lvl) lvl.innerText = currentLevel;
+      if (strk) strk.innerText = `${State.streak} Day${State.streak > 1 ? 's' : ''}`;
+    }
+
+    /* ==========================================================================
+       MODULE 5: ALL 16 VIEW TEMPLATES
+       ========================================================================== */
+    const Views = {
+      dashboard() {
+        const { pct, currentLevel } = calculateOverallProgress();
+        const nextLesson = DATA.lessons.find(l => !State.completedLessons.includes(l.id)) || DATA.lessons[0];
+        const todayChallenge = DATA.challenges[(new Date().getDate() - 1) % DATA.challenges.length];
+        const recentList = State.recentLessons.map(id => DATA.lessons.find(l => l.id === id)).filter(Boolean);
+
+        return `
+          <div class="space-y-6">
+            <!-- Hero Welcome Banner -->
+            <div class="gradient-border rounded-2xl p-6 sm:p-8 relative overflow-hidden">
+              <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-electric-500/15 border border-electric-500/30 text-electric-300 text-xs font-semibold mb-3">
+                  <span>🚀</span>
+                  <span>தமிழில் கற்றுக்கொள். உலகத்தரத்தில் உருவாக்கு.</span>
+                </div>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
+                  வணக்கம் Developer! <span class="bg-gradient-to-r from-electric-400 to-violet-400 bg-clip-text text-transparent">MJ WEB SCHOOL</span>-க்கு நல்வரவு.
+                </h2>
+                <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed">
+                  "Don't Just Copy Code. Understand It. Build It. Master It." — AI கொடுக்கும் கோடை வெறுமனே Copy-Paste செய்வதை நிறுத்திவிட்டு, ஒவ்வொரு வரியையும் புரிந்து தொழில்முறை வெப்சைட்களை உருவாக்குங்கள்.
+                </p>
+                <div class="mt-5 flex flex-wrap gap-3">
+                  <button onclick="App.openLesson('${nextLesson.id}')" class="px-5 py-3 rounded-xl bg-gradient-to-r from-electric-600 to-violet-600 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-electric-500/25 transition">
+                    ▶ Continue Learning: ${nextLesson.title}
+                  </button>
+                  <button onclick="App.navigate('playground')" class="px-5 py-3 rounded-xl bg-slate-800/90 hover:bg-slate-700 text-electric-300 border border-slate-700 font-semibold text-sm transition">
+                    💻 Open Live Code Playground
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 4 KPI Stats Cards -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+              <div class="glass-card rounded-2xl p-5">
+                <div class="text-xs text-slate-400 font-medium">Current Level</div>
+                <div class="text-base sm:text-lg font-extrabold text-electric-400 mt-1">${currentLevel}</div>
+                <div class="text-[11px] text-slate-500 mt-1">5-Stage Academy</div>
+              </div>
+              <div class="glass-card rounded-2xl p-5">
+                <div class="text-xs text-slate-400 font-medium">Lessons Completed</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${State.completedLessons.length} <span class="text-sm font-normal text-slate-500">/ ${DATA.lessons.length}</span></div>
+                <div class="text-[11px] text-emerald-400 mt-1">Tamil + English Modules</div>
+              </div>
+              <div class="glass-card rounded-2xl p-5">
+                <div class="text-xs text-slate-400 font-medium">Projects Built</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${State.completedProjects.length} <span class="text-sm font-normal text-slate-500">/ ${DATA.projects.length}</span></div>
+                <div class="text-[11px] text-violet-400 mt-1">Real-World Portfolio</div>
+              </div>
+              <div class="glass-card rounded-2xl p-5">
+                <div class="text-xs text-slate-400 font-medium">Overall Progress</div>
+                <div class="text-2xl font-extrabold text-white mt-1">${pct}%</div>
+                <div class="w-full h-1.5 bg-slate-800 rounded-full mt-2 overflow-hidden">
+                  <div class="h-full bg-gradient-to-r from-electric-500 to-violet-500" style="width:${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Middle Grid: Recommended Next Lesson + Daily Challenge -->
+            <div class="grid lg:grid-cols-2 gap-6">
+              <!-- Recommended Next Lesson -->
+              <div class="glass-card rounded-2xl p-6 flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-electric-500/15 text-electric-400 text-xs font-bold">🎯 Recommended Next Lesson</span>
+                    <span class="text-xs text-slate-400">Level ${nextLesson.level}</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-white">${nextLesson.taTitle}</h3>
+                  <p class="text-xs text-electric-300 font-medium mt-0.5">${nextLesson.title}</p>
+                  <p class="text-sm text-slate-300 mt-3 line-clamp-3">${nextLesson.tamil}</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                  <span class="text-xs text-slate-400">Includes Code + Tamil Guide</span>
+                  <button onclick="App.openLesson('${nextLesson.id}')" class="px-4 py-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold transition">
+                    Start Lesson →
+                  </button>
+                </div>
+              </div>
+
+              <!-- Daily Challenge Spotlight -->
+              <div class="glass-card rounded-2xl p-6 flex flex-col justify-between border border-amber-500/25">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 text-xs font-bold">🔥 Today's Coding Challenge</span>
+                    <span class="text-xs text-slate-400">Streak: ${State.streak} Day(s)</span>
+                  </div>
+                  <h3 class="text-lg font-bold text-white">${todayChallenge.taTitle}</h3>
+                  <p class="text-xs text-amber-300 font-medium mt-0.5">${todayChallenge.title}</p>
+                  <p class="text-sm text-slate-300 mt-3">${todayChallenge.instructions}</p>
+                </div>
+                <div class="mt-5 pt-4 border-t border-slate-800 flex items-center justify-between">
+                  <button onclick="App.loadSnippetToPlayground(DATA.challenges[${todayChallenge.day - 1}].solution)" class="text-xs text-electric-400 hover:underline font-semibold">
+                    ⚡ Open in Playground
+                  </button>
+                  <button onclick="App.navigate('challenges')" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold transition">
+                    View All 7 Challenges →
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Recently Visited Lessons + Quick Tools -->
+            <div class="grid lg:grid-cols-3 gap-6">
+              <div class="lg:col-span-2 glass-card rounded-2xl p-6">
+                <h3 class="text-base font-bold text-white mb-4">🕒 Recently Visited Lessons</h3>
+                <div class="grid sm:grid-cols-2 gap-3">
+                  ${recentList.map(l => {
+                    const done = State.completedLessons.includes(l.id);
+                    return `
+                      <div onclick="App.openLesson('${l.id}')" class="p-4 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border border-slate-800 cursor-pointer transition">
+                        <div class="flex items-center justify-between text-xs mb-1">
+                          <span class="text-electric-400 font-semibold">Level ${l.level}</span>
+                          <span>${done ? '✅ Done' : '📖 Read'}</span>
+                        </div>
+                        <div class="font-bold text-sm text-white truncate">${l.taTitle}</div>
+                        <div class="text-xs text-slate-400 truncate mt-0.5">${l.title}</div>
+                      </div>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <div class="glass-card rounded-2xl p-6 space-y-3">
+                <h3 class="text-base font-bold text-white mb-2">⚡ Quick Workspace Access</h3>
+                <button onclick="App.navigate('prompt-library')" class="w-full p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between text-left transition">
+                  <div>
+                    <div class="text-xs font-bold text-white">🤖 30+ AI Prompt Library</div>
+                    <div class="text-[11px] text-slate-400">Copy-ready prompts + Builder</div>
+                  </div>
+                  <span class="text-electric-400">→</span>
+                </button>
+                <button onclick="App.navigate('landing-masterclass')" class="w-full p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between text-left transition">
+                  <div>
+                    <div class="text-xs font-bold text-white">🚀 Landing Page Blueprint</div>
+                    <div class="text-[11px] text-slate-400">12-Section Conversion Guide</div>
+                  </div>
+                  <span class="text-electric-400">→</span>
+                </button>
+                <button onclick="App.navigate('freelancing')" class="w-full p-3 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-slate-800 flex items-center justify-between text-left transition">
+                  <div>
+                    <div class="text-xs font-bold text-white">💼 Freelancing & Pricing</div>
+                    <div class="text-[11px] text-slate-400">Client pitch & quotation templates</div>
+                  </div>
+                  <span class="text-electric-400">→</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      academy() {
+        return `
+          <div class="space-y-8">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">🎓 5-Level Structured Web Development Curriculum</h2>
+              <p class="text-sm text-slate-300 mt-1">பூஜ்ஜியத்திலிருந்து தொடங்கி ஒரு தொழில்முறை Full-Stack Frontend & Landing Page டெவலப்பராக மாறுவதற்கான முழுமையான பாடத்திட்டம்.</p>
+            </div>
+
+            ${DATA.levels.map(lvl => {
+              const lvlLessons = DATA.lessons.filter(l => l.level === lvl.id);
+              const completedCount = lvlLessons.filter(l => State.completedLessons.includes(l.id)).length;
+              return `
+                <section class="glass-card rounded-2xl overflow-hidden">
+                  <div class="p-5 sm:p-6 bg-gradient-to-r ${lvl.color} text-white flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                      <div class="text-xs font-bold uppercase tracking-wider opacity-90">${lvl.title}</div>
+                      <h3 class="text-lg sm:text-xl font-extrabold mt-0.5">${lvl.taTitle}</h3>
+                      <p class="text-xs sm:text-sm opacity-90 mt-1 max-w-3xl">${lvl.desc}</p>
+                    </div>
+                    <div class="px-3.5 py-2 rounded-xl bg-black/25 backdrop-blur-sm text-xs font-bold">
+                      ${completedCount} / ${lvlLessons.length} Completed
+                    </div>
+                  </div>
+                  <div class="p-5 sm:p-6 grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${lvlLessons.map(lesson => this.renderLessonCard(lesson)).join('')}
+                  </div>
+                </section>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      renderLessonCard(lesson) {
+        const isDone = State.completedLessons.includes(lesson.id);
+        return `
+          <div onclick="App.openLesson('${lesson.id}')" class="p-5 rounded-xl bg-slate-900/80 hover:bg-slate-800/90 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800'} cursor-pointer transition flex flex-col justify-between group">
+            <div>
+              <div class="flex items-center justify-between text-xs mb-2">
+                <span class="px-2 py-0.5 rounded-md bg-electric-500/15 text-electric-400 font-semibold uppercase">${lesson.category}</span>
+                <span class="${isDone ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${isDone ? '✓ Completed' : 'Level ' + lesson.level}</span>
+              </div>
+              <h4 class="font-bold text-white text-sm sm:text-base group-hover:text-electric-400 transition">${lesson.taTitle}</h4>
+              <p class="text-xs text-slate-400 font-medium mt-0.5">${lesson.title}</p>
+              <p class="text-xs text-slate-300 mt-2.5 line-clamp-2">${lesson.tamil}</p>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-800/80 flex items-center justify-between text-xs font-semibold text-electric-400">
+              <span>பாடத்தைத் திறக்கவும்</span>
+              <span>→</span>
+            </div>
+          </div>
+        `;
+      },
+
+      filteredCourse(category, title, subtitle) {
+        const list = DATA.lessons.filter(l => l.category === category);
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">${title}</h2>
+              <p class="text-sm text-slate-300 mt-1">${subtitle}</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${list.map(l => this.renderLessonCard(l)).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      landingMasterclass() {
+        const sections12 = [
+          { num: '01', name: 'Header & Navigation', ta: 'மேல் பகுதி & மெனு', desc: 'பிராண்ட் லோகோ, 3-4 முக்கிய இணைப்புகள் மற்றும் வலதுபுறம் ஒரு பிரதான CTA பட்டன்.' },
+          { num: '02', name: 'Hero Section', ta: 'முதல் பார்வைப் பகுதி', desc: 'பயனர் வந்த 3 நொடிகளில் "இது எனக்கான தளம்" என்று உணர வைக்கும் முக்கிய பகுதி.' },
+          { num: '03', name: 'Headline & Subheadline', ta: 'வலுவான தலைப்பு & விளக்கம்', desc: 'வாடிக்கையாளரின் பிரச்சினைக்கான தீர்வை 8-12 வார்த்தைகளில் தெளிவாகச் சொல்லும் தலைப்பு.' },
+          { num: '04', name: 'CTA Buttons (Call-To-Action)', ta: 'செயல்பாட்டு பொத்தான்கள்', desc: '"இலவச ஆலோசனை பெறுங்கள்" அல்லது "WhatsApp ஆர்டர்" போன்ற தெளிவான பட்டன்கள்.' },
+          { num: '05', name: 'Benefits Section', ta: 'வாடிக்கையாளருக்குக் கிடைக்கும் நன்மைகள்', desc: 'தொழில்நுட்ப அம்சங்களை விட வாடிக்கையாளருக்கு என்ன லாபம்/நன்மை என்பதைக் காட்டுதல்.' },
+          { num: '06', name: 'Features Section', ta: 'சிறப்பம்சங்கள்', desc: 'உங்கள் சேவை அல்லது தயாரிப்பின் முக்கிய அம்சங்களை Icons & Cards மூலம் விளக்குதல்.' },
+          { num: '07', name: 'Product Showcase', ta: 'தயாரிப்பு / மாதிரி காட்சி', desc: 'உண்மையான படங்கள், Screenshot அல்லது வீடியோ முன்னோட்டம் மூலம் நம்பிக்கை உருவாக்குதல்.' },
+          { num: '08', name: 'Testimonials & Social Proof', ta: 'வாடிக்கையாளர் பாராட்டுரைகள்', desc: '5-Star மதிப்புரைகள், வாடிக்கையாளர் எண்ணிக்கை மற்றும் உண்மையான கருத்துக்கள்.' },
+          { num: '09', name: 'Pricing Section', ta: 'வெளிப்படையான விலைப்பட்டியல்', desc: '2 அல்லது 3 திட்டங்களை ஒப்பிட்டு, சிறந்த திட்டத்தை "Most Popular" எனக் காட்டுதல்.' },
+          { num: '10', name: 'FAQ Section', ta: 'அடிக்கடி கேட்கப்படும் கேள்விகள்', desc: 'வாடிக்கையாளரின் தயக்கங்களையும் சந்தேகங்களையும் தீர்க்கும் கேள்வி-பதில்கள்.' },
+          { num: '11', name: 'Contact & Lead Capture', ta: 'தொடர்பு மற்றும் விசாரணைப் படிவம்', desc: 'எளிமையான பெயர், மொபைல் எண் படிவம் அல்லது நேரடி WhatsApp இணைப்பு.' },
+          { num: '12', name: 'Footer Section', ta: 'அடிப்பகுதி', desc: 'முகவரி, தொலைபேசி எண், சமூக வலைத்தள இணைப்புகள் மற்றும் Copyright தகவல்.' }
+        ];
+
+        const niches = [
+          'Premium Business Landing Pages', 'Product Landing Pages', 'Restaurant Websites',
+          'E-Commerce Landing Pages', 'Personal Portfolio Websites', 'Real Estate Landing Pages',
+          'Service Business Websites', 'Lead Generation Pages', 'WhatsApp Ordering Websites',
+          'Digital Product Sales Pages'
+        ];
+
+        const masterLessons = DATA.lessons.filter(l => l.category === 'landing');
+
+        return `
+          <div class="space-y-6">
+            <div class="gradient-border rounded-2xl p-6 sm:p-8">
+              <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">⭐ MOST IMPORTANT DEPARTMENT</span>
+              <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-2">🚀 Landing Page Masterclass</h2>
+              <p class="text-sm sm:text-base text-slate-300 mt-2">
+                Freelancing-ல் அதிக வருமானம் ஈட்டித் தரும் துறை Landing Page உருவாக்கம். ஒரு சாதாரண வெப்சைட்டிற்கும், வாடிக்கையாளர்களை ஈர்க்கும் High-Converting Landing Page-க்கும் உள்ள 12 முக்கிய பிரிவுகளை இங்கே கற்றுக்கொள்ளுங்கள்.
+              </p>
+            </div>
+
+            <!-- Masterclass Lessons -->
+            <div class="grid md:grid-cols-2 gap-5">
+              ${masterLessons.map(l => this.renderLessonCard(l)).join('')}
+            </div>
+
+            <!-- 12 Sections Blueprint Grid -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-lg font-extrabold text-white mb-4">📐 The 12-Section High-Converting Blueprint</h3>
+              <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                ${sections12.map(s => `
+                  <div class="p-4 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="flex items-center gap-2 mb-1.5">
+                      <span class="px-2 py-0.5 rounded bg-electric-500/20 text-electric-400 font-mono text-xs font-bold">${s.num}</span>
+                      <h4 class="font-bold text-white text-sm">${s.name}</h4>
+                    </div>
+                    <div class="text-xs text-violet-300 font-semibold mb-1">${s.ta}</div>
+                    <p class="text-xs text-slate-300 leading-relaxed">${s.desc}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- 10 High-Demand Niches -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-bold text-white mb-3">💼 10 High-Demand Landing Page Categories You Will Master</h3>
+              <div class="flex flex-wrap gap-2.5">
+                ${niches.map(n => `<span class="px-3.5 py-2 rounded-xl bg-slate-900 border border-slate-700 text-xs font-semibold text-sky-300">✓ ${n}</span>`).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      promptLibrary() {
+        const categories = ['ALL', ...new Set(DATA.prompts.map(p => p.category))];
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">🤖 AI Prompt Engineering Library (30+ Ready Prompts)</h2>
+              <p class="text-sm text-slate-300 mt-1">ChatGPT மற்றும் Gemini-யிடம் சரியான கேள்விகளைக் கேட்டு தொழில்முறை தரத்தில் வெப்சைட் கோட் பெறுவதற்கான பிரத்யேக பிராம்ட் நூலகம்.</p>
+            </div>
+
+            <!-- Local JavaScript Prompt-Building Assistant -->
+            <div class="gradient-border rounded-2xl p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base sm:text-lg font-bold text-white">🛠️ Interactive Prompt-Building Assistant (உங்கள் பிராம்ட்டை உருவாக்குங்கள்)</h3>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-violet-500/20 text-violet-300 font-semibold">100% Client-Side Builder</span>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4 mb-4">
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">1. Website Type (தளத்தின் வகை)</label>
+                  <select id="pb-type" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                    <option>Business Landing Page</option>
+                    <option>Restaurant & Food Ordering Website</option>
+                    <option>Real Estate Property Showcase</option>
+                    <option>Personal Developer Portfolio</option>
+                    <option>Digital Product / eBook Sales Page</option>
+                    <option>Paint & Hardware Catalogue</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">2. Design Style (வடிவமைப்பு பாணி)</label>
+                  <select id="pb-style" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                    <option>Futuristic Dark Navy with Electric Blue & Violet Accents</option>
+                    <option>Clean Minimalist White & Emerald Corporate Style</option>
+                    <option>Luxury Dark Gold & Glassmorphism Theme</option>
+                    <option>Vibrant Modern Startup Gradient Style</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-xs text-slate-400 mb-1">3. Technology Stack</label>
+                  <select id="pb-tech" class="w-full p-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                    <option>Single-file HTML5 + Tailwind CSS + Vanilla JS</option>
+                    <option>Pure HTML5 + CSS3 + Vanilla JS (No CDN)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <label class="block text-xs text-slate-400 mb-2">4. Select Features (தேவையான அம்சங்கள்)</label>
+                <div class="flex flex-wrap gap-2 text-xs">
+                  ${['Sticky Responsive Navbar', 'Hero with Strong CTA', 'WhatsApp Direct Order Button', '3-Tier Pricing Table', 'Customer Testimonials', 'Interactive FAQ Accordion', 'Live Price Calculator', 'SEO Meta Tags'].map(f => `
+                    <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 cursor-pointer">
+                      <input type="checkbox" value="${f}" checked class="pb-feat accent-electric-500" />
+                      <span class="text-slate-200">${f}</span>
+                    </label>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="flex flex-wrap gap-3 mb-3">
+                <button onclick="App.buildCustomPrompt()" class="px-4 py-2.5 rounded-xl bg-gradient-to-r from-electric-600 to-violet-600 text-white text-xs sm:text-sm font-bold shadow-md">
+                  ✨ Generate Structured Prompt
+                </button>
+                <button onclick="App.copyText(document.getElementById('pb-output').value, 'Custom prompt copied!')" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-semibold">
+                  📋 Copy Generated Prompt
+                </button>
+              </div>
+              <textarea id="pb-output" rows="4" readonly class="w-full p-3.5 rounded-xl bg-navy-950 border border-slate-800 text-xs font-mono text-sky-300" placeholder="மேலே உள்ள விருப்பங்களைத் தேர்ந்தெடுத்து 'Generate Structured Prompt' அழுத்தவும்..."></textarea>
+            </div>
+
+            <!-- Search & Filter Bar -->
+            <div class="glass-card rounded-2xl p-4 flex flex-col sm:flex-row gap-3 items-center justify-between">
+              <input id="prompt-search" oninput="App.filterPrompts()" type="text" placeholder="🔍 Search prompts (e.g., WhatsApp, SEO, Landing page, Debugging)..." class="w-full sm:flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white" />
+              <select id="prompt-category" onchange="App.filterPrompts()" class="w-full sm:w-64 px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white">
+                ${categories.map(c => `<option value="${c}">${c === 'ALL' ? 'All Categories (15)' : c}</option>`).join('')}
+              </select>
+            </div>
+
+            <div id="prompt-count-label" class="text-xs text-slate-400">Showing ${DATA.prompts.length} of ${DATA.prompts.length} Prompts</div>
+
+            <!-- 30 Prompts Grid -->
+            <div class="grid md:grid-cols-2 gap-4">
+              ${DATA.prompts.map((p, idx) => `
+                <div class="prompt-card-item glass-card rounded-2xl p-5 flex flex-col justify-between" data-title="${escapeHtml(p.title.toLowerCase() + ' ' + p.desc.toLowerCase())}" data-category="${escapeHtml(p.category)}">
+                  <div>
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                      <span class="px-2.5 py-0.5 rounded-md bg-electric-500/15 text-electric-400 text-[11px] font-semibold">${p.category}</span>
+                      <span class="px-2 py-0.5 rounded-md bg-slate-800 text-slate-300 text-[11px]">${p.difficulty}</span>
+                    </div>
+                    <h4 class="font-bold text-white text-base">${p.title}</h4>
+                    <p class="text-xs text-slate-300 mt-1">${p.desc}</p>
+                    <pre class="mt-3 p-3 rounded-xl bg-navy-950 border border-slate-800 text-[11px] font-mono text-slate-300 whitespace-pre-wrap max-h-36 overflow-y-auto">${escapeHtml(p.prompt)}</pre>
+                  </div>
+                  <div class="mt-4 pt-3 border-t border-slate-800 flex justify-end">
+                    <button onclick="App.copyText(DATA.prompts[${idx}].prompt, 'Prompt copied! Paste it in ChatGPT or Gemini.')" class="px-4 py-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold transition">
+                      📋 Copy Prompt
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      playground() {
+        const tplKeys = Object.keys(DATA.playgroundTemplates);
+        return `
+          <div class="space-y-4">
+            <!-- Top Toolbar -->
+            <div class="glass-card rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-bold text-slate-400">Starter Templates:</span>
+                ${tplKeys.map(k => `
+                  <button onclick="App.loadPlaygroundTemplate('${k}')" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-electric-600 text-xs font-semibold text-slate-200 hover:text-white transition">
+                    ${DATA.playgroundTemplates[k].name}
+                  </button>
+                `).join('')}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button onclick="App.runPlayground()" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">▶ Run</button>
+                <button onclick="App.resetPlayground()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold">↺ Reset</button>
+                <button onclick="App.clearPlayground()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-200 hover:text-white text-xs font-semibold">🗑️ Clear</button>
+                <button onclick="App.copyFullPlaygroundCode()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-semibold">📋 Copy HTML</button>
+                <button onclick="App.downloadPlaygroundHtml()" class="px-3.5 py-1.5 rounded-lg bg-gradient-to-r from-electric-600 to-violet-600 text-white text-xs font-bold">⬇ Download index.html</button>
+              </div>
+            </div>
+
+            <!-- Template Tamil Explanation -->
+            <div class="px-4 py-2.5 rounded-xl bg-electric-500/10 border border-electric-500/25 text-xs text-electric-200 flex items-center gap-2">
+              <span>💡</span>
+              <span id="tpl-tamil-desc">${DATA.playgroundTemplates.basic.taDesc}</span>
+            </div>
+
+            <!-- Editors Grid (HTML / CSS / JS) -->
+            <div class="grid lg:grid-cols-3 gap-4">
+              <div class="glass-card rounded-2xl p-3">
+                <div class="flex items-center justify-between mb-2 px-1">
+                  <span class="text-xs font-bold text-orange-400">HTML5</span>
+                  <span class="text-[11px] text-slate-500">Structure</span>
+                </div>
+                <textarea id="pg-html" class="w-full h-64 p-3 rounded-xl bg-navy-950 text-sky-300 font-mono text-xs border border-slate-800"></textarea>
+              </div>
+
+              <div class="glass-card rounded-2xl p-3">
+                <div class="flex items-center justify-between mb-2 px-1">
+                  <span class="text-xs font-bold text-sky-400">CSS3</span>
+                  <span class="text-[11px] text-slate-500">Styling</span>
+                </div>
+                <textarea id="pg-css" class="w-full h-64 p-3 rounded-xl bg-navy-950 text-indigo-300 font-mono text-xs border border-slate-800"></textarea>
+              </div>
+
+              <div class="glass-card rounded-2xl p-3">
+                <div class="flex items-center justify-between mb-2 px-1">
+                  <span class="text-xs font-bold text-amber-400">JavaScript</span>
+                  <span class="text-[11px] text-slate-500">Interactivity</span>
+                </div>
+                <textarea id="pg-js" class="w-full h-64 p-3 rounded-xl bg-navy-950 text-amber-200 font-mono text-xs border border-slate-800"></textarea>
+              </div>
+            </div>
+
+            <!-- Sandboxed Live Output Preview -->
+            <div class="glass-card rounded-2xl p-4">
+              <div class="flex items-center justify-between mb-3">
+                <div class="flex items-center gap-2">
+                  <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                  <span class="text-xs sm:text-sm font-bold text-white">Live Sandboxed Preview</span>
+                </div>
+                <div class="flex items-center gap-2">
+                  <button id="vp-mobile-btn" onclick="App.setPreviewViewport('mobile')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-800 text-slate-300">📱 Mobile (375px)</button>
+                  <button id="vp-desktop-btn" onclick="App.setPreviewViewport('desktop')" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-electric-600 text-white">🖥️ Desktop (100%)</button>
+                </div>
+              </div>
+              <div class="w-full bg-slate-950 rounded-xl border border-slate-800 p-2 flex justify-center overflow-x-auto">
+                <iframe id="pg-preview-frame" title="Live Code Output" sandbox="allow-scripts allow-modals" class="w-full h-[380px] bg-white rounded-lg transition-all duration-300"></iframe>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      projects() {
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">🏗️ Real-World Project Lab (10 Guided Projects)</h2>
+              <p class="text-sm text-slate-300 mt-1">உண்மையான வாடிக்கையாளர்களுக்கு உருவாக்கித் தரக்கூடிய 10 நடைமுறை வெப்சைட் ப்ராஜெக்ட்கள் — படிப்படியான வழிகாட்டி மற்றும் Starter Code உடன்.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+              ${DATA.projects.map(p => {
+                const done = State.completedProjects.includes(p.id);
+                return `
+                  <div onclick="App.openProject('${p.id}')" class="glass-card rounded-2xl p-5 hover:border-violet-500/50 cursor-pointer transition flex flex-col justify-between">
+                    <div>
+                      <div class="flex items-center justify-between text-xs mb-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-violet-500/15 text-violet-300 font-semibold">${p.difficulty}</span>
+                        <span class="${done ? 'text-emerald-400 font-bold' : 'text-slate-500'}">${done ? '🏆 Completed' : 'Guided Lab'}</span>
+                      </div>
+                      <h3 class="font-bold text-white text-base">${p.taTitle}</h3>
+                      <p class="text-xs text-electric-400 font-medium mt-0.5">${p.title}</p>
+                      <p class="text-xs text-slate-300 mt-2.5 line-clamp-2">${p.objective}</p>
+                      <div class="flex flex-wrap gap-1.5 mt-3">
+                        ${p.skills.map(s => `<span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] text-slate-300">${s}</span>`).join('')}
+                      </div>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 flex items-center justify-between text-xs font-bold text-violet-400">
+                      <span>Open Project Guide</span>
+                      <span>→</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      challenges() {
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-white">🔥 7-Day Daily Coding Challenges</h2>
+                <p class="text-sm text-slate-300 mt-1">தினமும் ஒரு சிறிய பகுதியை உருவாக்கிப் பழகுங்கள் — 7 நாட்களில் ஒரு முழுமையான Landing Page உருவாக்கும் திறன் பெறுவீர்கள்.</p>
+              </div>
+              <div class="px-4 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                Completed: ${State.completedChallenges.length} / ${DATA.challenges.length}
+              </div>
+            </div>
+
+            <div class="space-y-4">
+              ${DATA.challenges.map((ch, idx) => {
+                const done = State.completedChallenges.includes(ch.day);
+                return `
+                  <div class="glass-card rounded-2xl p-6 border ${done ? 'border-emerald-500/40' : 'border-slate-800'}">
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                      <div>
+                        <span class="px-2.5 py-0.5 rounded-md bg-amber-500/15 text-amber-400 text-xs font-bold">DAY ${ch.day}</span>
+                        <h3 class="text-lg font-bold text-white mt-1">${ch.taTitle} <span class="text-xs font-normal text-slate-400">(${ch.title})</span></h3>
+                      </div>
+                      <button onclick="App.toggleChallengeComplete(${ch.day})" class="px-4 py-2 rounded-xl text-xs font-bold ${done ? 'bg-emerald-600 text-white' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'}">
+                        ${done ? '✓ Completed' : 'Mark Complete'}
+                      </button>
+                    </div>
+
+                    <p class="text-sm text-slate-200 mb-2">${ch.instructions}</p>
+                    <p class="text-xs text-emerald-400 mb-3"><strong>Expected Result:</strong> ${ch.expected}</p>
+
+                    <details class="mb-3 rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+                      <summary class="text-xs font-bold text-sky-400 cursor-pointer">💡 Show Hint (குறிப்பு பார்க்க)</summary>
+                      <p class="text-xs text-slate-300 mt-2 font-mono">${escapeHtml(ch.hint)}</p>
+                    </details>
+
+                    <details class="rounded-xl bg-slate-900/80 border border-slate-800 p-3">
+                      <summary class="text-xs font-bold text-violet-400 cursor-pointer">🔓 Reveal Solution Code (தீர்வு கோட் பார்க்க)</summary>
+                      <pre class="mt-2 p-3 rounded-lg bg-navy-950 text-xs font-mono text-sky-300 overflow-x-auto"><code>${escapeHtml(ch.solution)}</code></pre>
+                      <button onclick="App.loadSnippetToPlayground(DATA.challenges[${idx}].solution)" class="mt-2 px-3 py-1.5 rounded-lg bg-electric-600 text-white text-xs font-bold">
+                        ⚡ Test Solution in Playground
+                      </button>
+                    </details>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      quizzes() {
+        const categories = Object.keys(DATA.quizzes);
+        const s = this.quizSession;
+        const questions = DATA.quizzes[s.category] || DATA.quizzes['HTML'];
+        const q = questions[s.index];
+
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">🧠 Interactive Knowledge Quizzes</h2>
+              <p class="text-sm text-slate-300 mt-1">உங்கள் புரிதலைச் சோதித்துப் பாருங்கள் — ஒவ்வொரு கேள்விக்கும் தமிழில் தெளிவான விளக்கம் உள்ளது.</p>
+
+              <!-- Category Pills -->
+              <div class="flex flex-wrap gap-2 mt-4">
+                ${categories.map(cat => {
+                  const active = s.category === cat;
+                  const best = State.quizScores[cat];
+                  return `
+                    <button onclick="App.selectQuizCategory('${cat}')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${active ? 'bg-gradient-to-r from-electric-600 to-violet-600 text-white' : 'bg-slate-900 text-slate-300 hover:bg-slate-800 border border-slate-800'}">
+                      ${cat} ${best !== undefined ? `(${best}%)` : ''}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Quiz Arena -->
+            <div class="glass-card rounded-2xl p-6 sm:p-8 max-w-3xl mx-auto">
+              ${s.finished ? `
+                <div class="text-center py-6 space-y-4">
+                  <div class="text-5xl">🏆</div>
+                  <h3 class="text-2xl font-extrabold text-white">${s.category} Quiz Completed!</h3>
+                  <p class="text-lg text-electric-400 font-bold">Your Score: ${s.score} / ${questions.length} (${Math.round((s.score / questions.length) * 100)}%)</p>
+                  <p class="text-sm text-slate-300">உங்கள் மதிப்பெண் LocalStorage-ல் பாதுகாப்பாகச் சேமிக்கப்பட்டது.</p>
+                  <button onclick="App.selectQuizCategory('${s.category}')" class="px-6 py-3 rounded-xl bg-electric-600 hover:bg-electric-500 text-white font-bold text-sm">
+                    ↺ Retry Quiz
+                  </button>
+                </div>
+              ` : `
+                <div class="flex items-center justify-between text-xs text-slate-400 mb-4">
+                  <span class="font-bold text-electric-400">${s.category} Quiz</span>
+                  <span>Question ${s.index + 1} of ${questions.length}</span>
+                </div>
+                <h3 class="text-lg sm:text-xl font-bold text-white mb-5">${q.q}</h3>
+
+                <div class="space-y-3">
+                  ${q.options.map((opt, idx) => {
+                    let cls = 'bg-slate-900/90 border-slate-700 hover:border-electric-500 text-slate-200';
+                    if (s.answered) {
+                      if (idx === q.answer) cls = 'bg-emerald-500/20 border-emerald-500 text-emerald-200 font-bold';
+                      else if (idx === s.selected) cls = 'bg-rose-500/20 border-rose-500 text-rose-200';
+                    }
+                    return `
+                      <button onclick="App.answerQuiz(${idx})" class="w-full p-4 rounded-xl border text-left text-sm transition flex items-center justify-between ${cls}">
+                        <span>${opt}</span>
+                        ${s.answered && idx === q.answer ? '<span>✅</span>' : ''}
+                        ${s.answered && idx === s.selected && idx !== q.answer ? '<span>❌</span>' : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+
+                ${s.answered ? `
+                  <div class="mt-5 p-4 rounded-xl bg-electric-500/10 border border-electric-500/30 text-sm text-slate-200">
+                    <strong class="text-electric-400">தமிழ் விளக்கம்:</strong> ${q.explain}
+                  </div>
+                  <div class="mt-5 flex justify-end">
+                    <button onclick="App.nextQuizQuestion()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-electric-600 to-violet-600 text-white font-bold text-sm">
+                      ${s.index + 1 < questions.length ? 'Next Question →' : 'See Final Score 🏆'}
+                    </button>
+                  </div>
+                ` : ''}
+              `}
+            </div>
+          </div>
+        `;
+      },
+
+      githubVercel() {
+        const steps = [
+          { step: 'Step 1', title: 'GitHub கணக்கு & புதிய Repository உருவாக்குதல்', desc: 'github.com சென்று இலவச கணக்கு தொடங்குங்கள். "+" அழுத்தி "New Repository" தேர்ந்தெடுத்து உங்கள் ப்ராஜெக்ட் பெயரை (எ.கா: my-business-site) கொடுத்து Public என உருவாக்குங்கள்.' },
+          { step: 'Step 2', title: 'index.html கோப்பை Upload செய்தல்', desc: '"uploading an existing file" என்பதை கிளிக் செய்து நீங்கள் உருவாக்கிய அல்லது Playground-லிருந்து பதிவிறக்கிய index.html கோப்பை இழுத்துப் போட்டு "Commit changes" அழுத்துங்கள்.' },
+          { step: 'Step 3', title: 'GitHub Pages மூலம் உடனடி வெளியீடு', desc: 'Repository-ல் Settings → Pages பகுதிக்குச் சென்று Branch என்பதை "main" எனத் தேர்ந்தெடுத்து Save அழுத்தினால் 1 நிமிடத்தில் உங்கள் இலவச வெப்சைட் லிங்க் தயாராகிவிடும்.' },
+          { step: 'Step 4', title: 'Vercel-ல் இணைத்து அதிவேக Hosting பெறுதல்', desc: 'vercel.com சென்று "Continue with GitHub" மூலம் உள்நுழையுங்கள். உங்கள் Repository-ஐ Import செய்து "Deploy" அழுத்தினால் உலகத்தரமான வேகத்தில் https://yourproject.vercel.app லிங்க் கிடைக்கும்.' },
+          { step: 'Step 5', title: 'Custom Domain (.com / .in) இணைத்தல்', desc: 'GoDaddy அல்லது Namecheap-ல் வாங்கிய டொமைனை Vercel Settings → Domains பகுதியில் சேர்த்து, அவர்கள் தரும் A Record மற்றும் CNAME மதிப்புகளை DNS-ல் இட்டால் உங்கள் சொந்த டொமைனில் தளம் இயங்கும்.' }
+        ];
+
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">☁️ GitHub & Vercel Deployment Academy</h2>
+              <p class="text-sm text-slate-300 mt-1">உங்கள் கணினியில் இருக்கும் HTML கோப்பை ஒரு பைசா செலவில்லாமல் உலகம் முழுவதும் பார்க்கும் வகையில் Live Website-ஆக மாற்றும் படிப்படியான தமிழ் வழிகாட்டி.</p>
+            </div>
+
+            <div class="space-y-4">
+              ${steps.map(s => `
+                <div class="glass-card rounded-2xl p-5 flex items-start gap-4">
+                  <div class="px-3 py-1.5 rounded-xl bg-electric-500/20 border border-electric-500/30 text-electric-300 font-bold text-xs shrink-0">
+                    ${s.step}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-white text-base">${s.title}</h3>
+                    <p class="text-sm text-slate-300 mt-1 leading-relaxed">${s.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      freelancing() {
+        return `
+          <div class="space-y-6">
+            <div class="gradient-border rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">💼 Freelancing Academy — வெப்சைட் உருவாக்கி சம்பாதிப்பது எப்படி?</h2>
+              <p class="text-sm text-slate-300 mt-1">திறமையை வருமானமாக மாற்றுங்கள்: வாடிக்கையாளர்களைக் கண்டறிவது, விலை பேசுவது மற்றும் தொழில்முறையில் ப்ராஜெக்ட் ஒப்படைப்பது எப்படி என்று கற்றுக்கொள்ளுங்கள்.</p>
+            </div>
+
+            ${DATA.freelancing.map((item, idx) => `
+              <div class="glass-card rounded-2xl p-6 space-y-4">
+                <h3 class="text-lg font-bold text-white">${item.title}</h3>
+                <p class="text-sm text-slate-300 whitespace-pre-line leading-relaxed">${item.content}</p>
+                <div class="p-4 rounded-xl bg-navy-950 border border-slate-800">
+                  <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-emerald-400">📄 ${item.templateTitle}</span>
+                    <button onclick="App.copyText(DATA.freelancing[${idx}].template, 'Template copied!')" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-white font-semibold">📋 Copy Template</button>
+                  </div>
+                  <pre class="text-xs font-mono text-slate-300 whitespace-pre-wrap">${escapeHtml(item.template)}</pre>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      progress() {
+        const { pct, currentLevel } = calculateOverallProgress();
+        const badges = [
+          { name: 'First Step', desc: '1 பாடத்தை முடித்தவர்', unlocked: State.completedLessons.length >= 1, icon: '🌱' },
+          { name: 'HTML Builder', desc: '5 பாடங்களை முடித்தவர்', unlocked: State.completedLessons.length >= 5, icon: '🏗️' },
+          { name: 'Challenge Warrior', desc: '3 Daily Challenges முடித்தவர்', unlocked: State.completedChallenges.length >= 3, icon: '🔥' },
+          { name: 'Project Creator', desc: '1 Real-World Project முடித்தவர்', unlocked: State.completedProjects.length >= 1, icon: '🚀' },
+          { name: 'Quiz Master', desc: 'ஏதேனும் ஒரு Quiz-ல் 80%+ எடுத்தவர்', unlocked: Object.values(State.quizScores).some(s => s >= 80), icon: '🧠' },
+          { name: 'Web Master', desc: '80% ஒட்டுமொத்த முன்னேற்றம்', unlocked: pct >= 80, icon: '👑' }
+        ];
+
+        return `
+          <div class="space-y-6">
+            <div class="glass-card rounded-2xl p-6">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-extrabold text-white">📊 My Learning Progress & Achievements</h2>
+                  <p class="text-sm text-electric-400 font-semibold mt-0.5">${currentLevel} • ${pct}% Completed</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="App.exportProgressJSON()" class="px-4 py-2 rounded-xl bg-electric-600 hover:bg-electric-500 text-white text-xs font-bold">⬇ Export JSON</button>
+                  <label class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold cursor-pointer">
+                    ⬆ Import JSON
+                    <input type="file" accept=".json" onchange="App.importProgressJSON(event)" class="hidden" />
+                  </label>
+                </div>
+              </div>
+
+              <!-- Browser LocalStorage Notice -->
+              <div class="mt-4 p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200">
+                ℹ️ <strong>முக்கியத் தகவல்:</strong> உங்கள் கற்றல் முன்னேற்றம் (Progress Data) தற்போது நீங்கள் பயன்படுத்தும் இந்த Browser-ன் <strong>LocalStorage</strong>-ல் மட்டுமே சேமிக்கப்படுகிறது. இது தானாக வேறு சாதனங்களுக்கு (Sync) செல்லாது. வேறு போன் அல்லது கணினிக்கு மாற்ற <strong>Export JSON</strong> பயன்படுத்தவும்.
+              </div>
+            </div>
+
+            <!-- Achievement Badges -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-bold text-white mb-4">🏅 Achievement Badges</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+                ${badges.map(b => `
+                  <div class="p-4 rounded-xl border text-center ${b.unlocked ? 'bg-gradient-to-b from-electric-500/20 to-violet-500/20 border-electric-500/40' : 'bg-slate-900/50 border-slate-800 opacity-50'}">
+                    <div class="text-3xl mb-2">${b.unlocked ? b.icon : '🔒'}</div>
+                    <div class="text-xs font-bold text-white">${b.name}</div>
+                    <div class="text-[10px] text-slate-400 mt-1">${b.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <!-- Quiz Scores Summary -->
+            <div class="glass-card rounded-2xl p-6">
+              <h3 class="text-base font-bold text-white mb-3">📝 Quiz Scores</h3>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                ${Object.keys(DATA.quizzes).map(cat => `
+                  <div class="p-3.5 rounded-xl bg-slate-900/80 border border-slate-800">
+                    <div class="text-xs text-slate-400">${cat}</div>
+                    <div class="text-lg font-extrabold text-electric-400 mt-1">${State.quizScores[cat] !== undefined ? State.quizScores[cat] + '%' : 'Not Taken'}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      settings() {
+        return `
+          <div class="space-y-6 max-w-3xl">
+            <div class="glass-card rounded-2xl p-6">
+              <h2 class="text-xl sm:text-2xl font-extrabold text-white">⚙️ Settings & Preferences</h2>
+              <p class="text-sm text-slate-300 mt-1">உங்கள் கற்றல் அனுபவத்திற்கு ஏற்ப தீம், எழுத்து அளவு மற்றும் டேட்டாவை நிர்வகிக்கவும்.</p>
+            </div>
+
+            <div class="glass-card rounded-2xl p-6 space-y-5">
+              <!-- Theme Toggle -->
+              <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div>
+                  <div class="font-bold text-sm text-white">Appearance Theme (வண்ண தீம்)</div>
+                  <div class="text-xs text-slate-400">Dark Navy Developer Mode அல்லது Light Mode</div>
+                </div>
+                <div class="flex gap-2">
+                  <button onclick="App.applyTheme('dark'); saveState(); App.navigate('settings', false);" class="px-3.5 py-2 rounded-xl text-xs font-bold ${State.theme === 'dark' ? 'bg-electric-600 text-white' : 'bg-slate-800 text-slate-300'}">🌙 Dark</button>
+                  <button onclick="App.applyTheme('light'); saveState(); App.navigate('settings', false);" class="px-3.5 py-2 rounded-xl text-xs font-bold ${State.theme === 'light' ? 'bg-electric-600 text-white' : 'bg-slate-800 text-slate-300'}">☀️ Light</button>
+                </div>
+              </div>
+
+              <!-- Language Preference -->
+              <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div>
+                  <div class="font-bold text-sm text-white">Teaching Language Focus</div>
+                  <div class="text-xs text-slate-400">தமிழ் முதன்மை அல்லது English முதன்மை</div>
+                </div>
+                <button onclick="App.toggleLanguage()" class="px-4 py-2 rounded-xl bg-violet-600 text-white text-xs font-bold">
+                  ${State.langMode === 'ta' ? 'தமிழ் + English (Active)' : 'English + தமிழ் (Active)'}
+                </button>
+              </div>
+
+              <!-- Font Size -->
+              <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+                <div>
+                  <div class="font-bold text-sm text-white">Reading Font Size (எழுத்து அளவு)</div>
+                  <div class="text-xs text-slate-400">பாடங்களைப் படிப்பதற்கான எழுத்து அளவு</div>
+                </div>
+                <div class="flex gap-2">
+                  ${[['15px', 'Small'], ['16px', 'Normal'], ['18px', 'Large']].map(([val, lbl]) => `
+                    <button onclick="App.applyFontSize('${val}'); saveState(); App.navigate('settings', false);" class="px-3 py-1.5 rounded-lg text-xs font-bold ${State.fontSize === val ? 'bg-electric-600 text-white' : 'bg-slate-800 text-slate-300'}">${lbl}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <!-- Data Backup & Reset -->
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div class="font-bold text-sm text-white">Backup & Reset LocalStorage Data</div>
+                  <div class="text-xs text-slate-400">உங்கள் முன்னேற்றத்தை JSON கோப்பாக சேமிக்கவும் அல்லது மீட்டமைக்கவும்</div>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="App.exportProgressJSON()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold">⬇ Export JSON</button>
+                  <button onclick="App.resetAllProgress()" class="px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-300 hover:text-white border border-rose-500/40 text-xs font-bold transition">🗑️ Reset Progress</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- About MJ WEB SCHOOL -->
+            <div class="gradient-border rounded-2xl p-6">
+              <h3 class="text-base font-extrabold text-white">About MJ WEB SCHOOL</h3>
+              <p class="text-xs sm:text-sm text-slate-300 mt-2 leading-relaxed">
+                <strong>"Don't Just Copy Code. Understand It. Build It. Master It."</strong><br/>
+                தமிழ் பேசும் மாணவர்கள், தொழில்முனைவோர் மற்றும் வளரும் டெவலப்பர்கள் AI கருவிகளைச் சார்ந்து மட்டும் இல்லாமல், HTML5, CSS3, JavaScript மற்றும் Modern Landing Page வடிவமைப்பை ஆழமாகப் புரிந்து உலகத்தரமான வெப்சைட்களை உருவாக்க உருவாக்கப்பட்ட இலவச கல்வித் தளம்.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    // Initialize Application on DOM Ready
+    document.addEventListener('DOMContentLoaded', () => App.init());
+  </script>
+</body>
+</html>
